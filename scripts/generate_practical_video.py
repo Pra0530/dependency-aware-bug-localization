@@ -14,8 +14,8 @@ W, H = 1280, 720
 VOICE = "Samantha"
 
 SCREENSHOTS = {
-    "tab1": Path("/Users/praphulragampeta/.gemini/antigravity/brain/916e5f83-d7b6-4d13-a8d8-dc436545882d/browser_sandbox/screenshots/step_29_shot_1.png"),
-    "tab2": Path("/Users/praphulragampeta/.gemini/antigravity/brain/916e5f83-d7b6-4d13-a8d8-dc436545882d/browser_sandbox/screenshots/step_11_shot_1.png"),
+    "tab1": Path("/Users/praphulragampeta/.gemini/antigravity/brain/916e5f83-d7b6-4d13-a8d8-dc436545882d/browser_sandbox/screenshots/step_37_shot_1.png"),
+    "tab2": Path("/Users/praphulragampeta/.gemini/antigravity/brain/916e5f83-d7b6-4a2c-a9ce-b0bd35f00230/browser_sandbox/screenshots/step_11_shot_1.png") if False else Path("/Users/praphulragampeta/.gemini/antigravity/brain/916e5f83-d7b6-4d13-a8d8-dc436545882d/browser_sandbox/screenshots/step_11_shot_1.png"),
     "tab3": Path("/Users/praphulragampeta/.gemini/antigravity/brain/916e5f83-d7b6-4d13-a8d8-dc436545882d/browser_sandbox/screenshots/step_13_shot_1.png"),
 }
 
@@ -123,12 +123,12 @@ def build_practical_video() -> Path:
     scenes = [
         {
             "type": "terminal",
-            "title": "Step 1: Live Test Suite Execution (13 Well-Defined Tests)",
+            "title": "Step 1: Live Test Suite Execution (23 Well-Defined Tests)",
             "lines": compact_pytest,
             "narration": (
-                "Let us walk through the live project step by step. First, we run our complete pytest suite, "
-                "covering unit tests, AST and Tree-sitter dependency graphs, PyTorch GNN shapes, "
-                "FastAPI path-traversal security checks, edge cases, and PR Bot integration. All thirteen tests pass cleanly."
+                "Let us walk through the live project step by step. First, we run our complete pytest suite of twenty-three tests, "
+                "covering Python and Java Tree-sitter parsing, SQLite storage, live SBFL Ochiai execution, Random Forest ML, "
+                "PyTorch GNN, FastAPI upload and security checks, and PR Bot integration. All twenty-three tests pass cleanly."
             ),
         },
         {
@@ -145,11 +145,11 @@ def build_practical_video() -> Path:
             "type": "screenshot",
             "shot": SCREENSHOTS["tab1"],
             "banner_title": "Step 3: Live FastAPI Dashboard — Real GitHub Repo (pallets/flask)",
-            "banner_sub": "http://localhost:8080 | Top-1 Suspect: Config (src/flask/config.py) & Plain-English Names",
+            "banner_sub": "http://localhost:8080 | Top-1: Config (src/flask/config.py) | 66.7% CI Test Reduction",
             "narration": (
-                "Here is our custom FastAPI web dashboard analyzing a real open-source bug from Flask. "
-                "It immediately identifies Config as the top-one suspect module and Config dot from_file as the exact root-cause function, "
-                "with plain-English descriptions anyone can understand."
+                "Here is our custom FastAPI web dashboard analyzing a real open-source bug from Flask, with zip upload and GitHub connect built in. "
+                "It identifies Config as the top-one suspect module, Config dot from_file as the exact root-cause function, "
+                "and reduces the test suite by sixty-six point seven percent."
             ),
         },
         {
