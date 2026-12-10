@@ -36,6 +36,7 @@ uv run streamlit run src/dashboard/app.py
 ## Project Walkthrough Video & Collaborators
 - **Video Walkthrough**: [project_walkthrough.mp4](project_walkthrough.mp4) (step-by-step narrated 1280x720 walkthrough covering Analyze, Localize, Recommend, CI/CD PR Bot, benchmarks, and real-world uses).
 - **Collaborators**:
-  - Praphul Chandra (`Pra0530` — `praphulragampeta@gmail.com`)
-  - Neha Reddy (`nehareddypeduthala@gmail.com`)
-  - M. Rahul Chandra (`mchandra0899@gmail.com`)
+  - Praphul Chandra (`@Pra0530` — `praphulragampeta@gmail.com`)
+  - Neha Reddy (`@nehareddyyy07` — `nehareddypeduthala@gmail.com`)
+  - M. Rahul Chandra (`@mchandra2006` — `mchandra0899@gmail.com`)
+  - R. Harini Chandra (`@Harini-Chandra`)
