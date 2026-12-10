@@ -1,29 +1,35 @@
-"""Fine-tuning pipeline for the Transformer semantic bug-to-code encoder."""
+"""Fine-tuning pipeline for the UniXcoder code-pretrained semantic encoder with hard negatives."""
 
 from __future__ import annotations
 
 import json
+import random
 import re
 from pathlib import Path
 
-from src.encoders.semantic_encoder import BASE_LOCAL_DIR, FINETUNED_DIR, TransformerSemanticEncoder
+from src.encoders.semantic_encoder import (
+    BASE_LOCAL_DIR,
+    BASE_UNIXCODER_DIR,
+    DEFAULT_MODEL_NAME,
+    FINETUNED_DIR,
+    TransformerSemanticEncoder,
+)
 
 
 EVAL_REPOS = {"psf/requests", "pallets/flask", "pytest-dev/pytest"}
 DATA_PATH = Path("data/swebench_lite_clean.json")
 
 
-def extract_buggy_code_context(patch: str, max_chars: int = 1200) -> str:
-    """Extract file paths and pre-fix context/removed lines from a unified diff."""
+def extract_buggy_code_context(patch: str, max_chars: int = 2000) -> str:
+    """Extract file paths, method headers (@@ ... @@), and pre-fix code lines from a diff."""
     lines: list[str] = []
     for raw in patch.splitlines():
         if raw.startswith("--- a/"):
             lines.append(f"FILE: {raw[6:]}")
         elif raw.startswith("@@"):
-            # Function/class header context after @@ ... @@
             parts = raw.split("@@")
             if len(parts) >= 3 and parts[2].strip():
-                lines.append(parts[2].strip())
+                lines.append(f"DEF: {parts[2].strip()}")
         elif raw.startswith("-") and not raw.startswith("---"):
             lines.append(raw[1:])
         elif raw.startswith(" "):
@@ -32,39 +38,62 @@ def extract_buggy_code_context(patch: str, max_chars: int = 1200) -> str:
     return text[:max_chars]
 
 
-def build_training_pairs(
+def build_training_triplets(
     dataset_path: Path = DATA_PATH,
     held_out_repos: set[str] = EVAL_REPOS,
-) -> list[tuple[str, str]]:
-    """Build (bug_report, buggy_code_context) pairs excluding held-out evaluation repos."""
+    seed: int = 42,
+) -> list[tuple[str, str, str]]:
+    """Build (bug_report, positive_code, same_repo_hard_negative) triplets."""
     records = json.loads(dataset_path.read_text(encoding="utf-8"))
-    pairs: list[tuple[str, str]] = []
+    by_repo: dict[str, list[tuple[str, str, str]]] = {}
+
     for rec in records:
-        if rec["repo"] in held_out_repos:
+        repo = rec["repo"]
+        if repo in held_out_repos:
             continue
-        query = rec["problem_statement"][:1000]
+        query = rec["problem_statement"][:1500]
         code_ctx = extract_buggy_code_context(rec.get("patch", ""))
         if not code_ctx:
             code_ctx = " ".join(rec.get("ground_truth_files", []))
         if query and code_ctx:
-            pairs.append((query, code_ctx))
-    return pairs
+            by_repo.setdefault(repo, []).append((rec["instance_id"], query, code_ctx))
+
+    rng = random.Random(seed)
+    all_contexts = [item[2] for items in by_repo.values() for item in items]
+    triplets: list[tuple[str, str, str]] = []
+
+    for _repo, items in by_repo.items():
+        for iid, query, pos_ctx in items:
+            same_repo_others = [c for other_id, _, c in items if other_id != iid]
+            if same_repo_others:
+                hard_neg = rng.choice(same_repo_others)
+            else:
+                hard_neg = rng.choice(all_contexts)
+            triplets.append((query, pos_ctx, hard_neg))
+    return triplets
 
 
-def run_fine_tuning(epochs: int = 4, batch_size: int = 16, lr: float = 2e-5) -> dict:
-    """Fine-tune the Transformer bi-encoder and save checkpoint to models/finetuned_semantic."""
-    pairs = build_training_pairs()
-    base_model = str(BASE_LOCAL_DIR) if (BASE_LOCAL_DIR / "config.json").exists() else "sentence-transformers/all-MiniLM-L6-v2"
-    encoder = TransformerSemanticEncoder(model_name_or_path=base_model)
+def run_fine_tuning(epochs: int = 3, batch_size: int = 4, lr: float = 2e-5) -> dict:
+    """Fine-tune the code-pretrained Transformer bi-encoder with hard-negative mining."""
+    triplets = build_training_triplets()
+    if (BASE_UNIXCODER_DIR / "config.json").exists():
+        base_model = str(BASE_UNIXCODER_DIR)
+    elif (BASE_LOCAL_DIR / "config.json").exists():
+        base_model = str(BASE_LOCAL_DIR)
+    else:
+        base_model = DEFAULT_MODEL_NAME
+
+    encoder = TransformerSemanticEncoder(model_name_or_path=base_model, max_length=384)
     history = encoder.fine_tune_contrastive(
-        pairs=pairs,
+        pairs=triplets,
         epochs=epochs,
         batch_size=batch_size,
         lr=lr,
         save_dir=FINETUNED_DIR,
     )
     return {
-        "num_training_pairs": len(pairs),
+        "base_model": base_model,
+        "num_training_triplets": len(triplets),
         "epochs": epochs,
         "loss_history": history["epoch_loss"],
         "saved_to": str(FINETUNED_DIR),

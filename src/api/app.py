@@ -83,6 +83,7 @@ def recommend_tests(req: LocalizeRequest) -> dict:
 
     localizer = HybridAI(alpha_sem=req.alpha_sem, beta_dep=req.beta_dep, gamma_hist=req.gamma_hist)
     ranked = localizer.compute_score(bug, files, dg, hist)
+    ranked_fns = localizer.rank_functions(bug, dg, top_k=req.top_k)
 
     recommender = TestRecommender()
     recommender.discover_tests(files)
@@ -91,6 +92,7 @@ def recommend_tests(req: LocalizeRequest) -> dict:
     return {
         "bug_id": req.bug_id,
         "ranked_files": [r.__dict__ for r in ranked[: req.top_k]],
+        "ranked_functions": [f.__dict__ for f in ranked_fns],
         "recommended_tests": [t.__dict__ for t in tests],
         "total_tests": len(recommender.test_suite),
         "test_reduction_rate": reduction_rate,

@@ -31,6 +31,14 @@ def test_load_python_files_and_dependency_graph():
     assert graph.has_edge("billing_service.py", "auth_service.py")
     assert "token_validator.py" in dg.get_neighbors("auth_service.py", direction="out")
 
+    # Function-level granularity checks
+    assert "token_validator.py::verify_token_signature" in dg.functions
+    assert "auth_service.py::AuthService.authenticate_request" in dg.functions
+    assert dg.function_graph.has_edge(
+        "auth_service.py::AuthService.authenticate_request",
+        "token_validator.py::verify_token_signature",
+    )
+
 
 def test_git_history_risk_on_repo():
     files = load_python_files("sample_repo")

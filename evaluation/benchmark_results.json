@@ -30,18 +30,18 @@
       "Top-1": 7.69,
       "Top-5": 23.08,
       "Top-10": 23.08,
-      "MRR": 0.141,
-      "MAP": 0.141,
+      "MRR": 0.1115,
+      "MAP": 0.1115,
       "Test Reduction (%)": 20.52,
       "Fault Coverage (%)": 92.31
     },
     {
       "Strategy": "Hybrid AI (Fine-Tuned)",
       "Top-1": 7.69,
-      "Top-5": 23.08,
+      "Top-5": 15.38,
       "Top-10": 23.08,
-      "MRR": 0.141,
-      "MAP": 0.141,
+      "MRR": 0.1239,
+      "MAP": 0.1239,
       "Test Reduction (%)": 20.52,
       "Fault Coverage (%)": 92.31
     }

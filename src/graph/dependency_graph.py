@@ -16,21 +16,35 @@ PY_LANGUAGE = Language(tspython.language())
 
 @dataclass(frozen=True)
 class CallImportEdge:
-    """Directed structural dependency edge between two Python modules."""
+    """Directed structural dependency edge between two Python modules or functions."""
 
     source: str
     target: str
-    edge_type: str  # "import", "call", "inherit"
+    edge_type: str  # "import", "call", "inherit", "contains"
     weight: float = 1.0
 
 
+@dataclass(frozen=True)
+class FunctionEntity:
+    """Function or method node extracted via AST for function-level localization."""
+
+    entity_id: str  # e.g. "sample_repo/token_validator.py::verify_token_signature"
+    file_path: str
+    qualname: str
+    source_code: str
+    start_line: int
+    end_line: int
+
+
 class DependencyGraph:
-    """Builds and queries a module-level dependency graph using AST, Tree-sitter, and NetworkX."""
+    """Builds and queries file-level and function-level dependency graphs using AST, Tree-sitter, and NetworkX."""
 
     def __init__(self) -> None:
         self.graph: nx.DiGraph = nx.DiGraph()
+        self.function_graph: nx.DiGraph = nx.DiGraph()
         self.nodes: list[str] = []
         self.edges: list[CallImportEdge] = []
+        self.functions: dict[str, FunctionEntity] = {}
         self._parser = Parser(PY_LANGUAGE)
 
     @staticmethod
@@ -127,7 +141,66 @@ class DependencyGraph:
                     if target != fp:
                         self._add_edge(fp, target, "call", 0.7)
 
+        self._build_function_graph(files)
         return self.graph
+
+    def _build_function_graph(self, files: dict[str, str]) -> nx.DiGraph:
+        """Build function/method-level dependency graph (file.py::func_name)."""
+        self.function_graph = nx.DiGraph()
+        self.functions = {}
+        name_to_entities: dict[str, list[str]] = {}
+        entity_calls: dict[str, set[str]] = {}
+
+        for fp, src in files.items():
+            lines = src.splitlines()
+            try:
+                tree = ast.parse(src)
+            except SyntaxError:
+                continue
+
+            def _visit_fn(node: ast.AST, class_prefix: str = "") -> None:
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    qual = f"{class_prefix}.{node.name}" if class_prefix else node.name
+                    eid = f"{fp}::{qual}"
+                    start = max(1, getattr(node, "lineno", 1))
+                    end = max(start, getattr(node, "end_lineno", start))
+                    snippet = "\n".join(lines[start - 1 : min(end, start + 60)])
+                    self.functions[eid] = FunctionEntity(
+                        entity_id=eid,
+                        file_path=fp,
+                        qualname=qual,
+                        source_code=snippet,
+                        start_line=start,
+                        end_line=end,
+                    )
+                    self.function_graph.add_node(eid, file_path=fp, qualname=qual)
+                    name_to_entities.setdefault(node.name, []).append(eid)
+
+                    calls: set[str] = set()
+                    for sub in ast.walk(node):
+                        if isinstance(sub, ast.Call):
+                            fn_name = getattr(sub.func, "id", None) or getattr(sub.func, "attr", None)
+                            if fn_name:
+                                calls.add(fn_name)
+                    entity_calls[eid] = calls
+                elif isinstance(node, ast.ClassDef):
+                    prefix = f"{class_prefix}.{node.name}" if class_prefix else node.name
+                    for child in node.body:
+                        _visit_fn(child, prefix)
+
+            for top in tree.body:
+                _visit_fn(top)
+
+        for eid, calls in entity_calls.items():
+            for fn_name in calls:
+                for target_eid in name_to_entities.get(fn_name, []):
+                    if target_eid != eid:
+                        self.function_graph.add_edge(eid, target_eid, weight=1.0, edge_type="call")
+        return self.function_graph
+
+    def get_file_functions(self, file_path: str) -> list[FunctionEntity]:
+        """Return all extracted FunctionEntity objects belonging to a file."""
+        return [ent for ent in self.functions.values() if ent.file_path == file_path]
 
     def _add_edge(self, src: str, dst: str, edge_type: str, weight: float) -> None:
         if self.graph.has_edge(src, dst):

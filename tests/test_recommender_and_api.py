@@ -45,9 +45,26 @@ def test_fastapi_endpoints():
     )
     assert resp.status_code == 200
     body = resp.json()
-    assert len(body["ranked_files"]) >= 1
+    assert body["ranked_files"]
+    assert "ranked_functions" in body
     assert "recommended_tests" in body
     assert "test_reduction_rate" in body
+
+
+def test_pr_bot_generates_comment_and_targets(tmp_path):
+    from src.api.pr_bot import run_pr_bot
+
+    res = run_pr_bot(
+        repo_path="sample_repo",
+        pr_title="Fix token expiration boundary in verify_token_signature",
+        pr_body="Bearer token should expire when age >= max_age_seconds.",
+        pr_number="42",
+        out_dir=tmp_path,
+    )
+    assert (tmp_path / "pr_comment.md").exists()
+    assert (tmp_path / "prioritized_tests.txt").exists()
+    assert "Top-5 Suspect Files" in (tmp_path / "pr_comment.md").read_text(encoding="utf-8")
+    assert isinstance(res["recommended_tests"], list)
 
 
 def test_dashboard_export(tmp_path):

@@ -14,7 +14,8 @@ from sklearn.metrics.pairwise import cosine_similarity
 from transformers import AutoModel, AutoTokenizer
 
 
-DEFAULT_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+DEFAULT_MODEL_NAME = "microsoft/unixcoder-base"
+BASE_UNIXCODER_DIR = Path("models/base_unixcoder")
 BASE_LOCAL_DIR = Path("models/base_minilm")
 FINETUNED_DIR = Path("models/finetuned_semantic")
 
@@ -56,12 +57,14 @@ class TransformerSemanticEncoder:
     def __init__(
         self,
         model_name_or_path: str | Path | None = None,
-        max_length: int = 256,
+        max_length: int = 512,
     ) -> None:
         os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
         if model_name_or_path is None:
             if (FINETUNED_DIR / "config.json").exists():
                 model_name_or_path = str(FINETUNED_DIR)
+            elif (BASE_UNIXCODER_DIR / "config.json").exists():
+                model_name_or_path = str(BASE_UNIXCODER_DIR)
             elif (BASE_LOCAL_DIR / "config.json").exists():
                 model_name_or_path = str(BASE_LOCAL_DIR)
             else:
@@ -70,8 +73,9 @@ class TransformerSemanticEncoder:
         self.max_length = max_length
         self.device = _select_device()
         self.tokenizer = AutoTokenizer.from_pretrained(self.model_name)
-        self.model = AutoModel.from_pretrained(self.model_name).to(self.device)
+        self.model = AutoModel.from_pretrained(self.model_name, attn_implementation="eager").to(self.device)
         self.model.eval()
+        self._doc_cache: dict[int, np.ndarray] = {}
 
     @staticmethod
     def _mean_pool(last_hidden_state: torch.Tensor, attention_mask: torch.Tensor) -> torch.Tensor:
@@ -110,30 +114,42 @@ class TransformerSemanticEncoder:
         if not documents:
             return np.array([], dtype=np.float32)
         q_vec = self.encode([query])  # (1, D)
-        d_vecs = self.encode(documents)  # (N, D)
+        cache_key = hash(tuple(documents))
+        if cache_key not in self._doc_cache:
+            self._doc_cache[cache_key] = self.encode(documents)  # (N, D)
+        d_vecs = self._doc_cache[cache_key]
         sims = (d_vecs @ q_vec.T).flatten()
         # Map cosine [-1, 1] -> [0, 1]
         return np.clip((sims + 1.0) / 2.0, 0.0, 1.0).astype(np.float32)
 
     def fine_tune_contrastive(
         self,
-        pairs: Sequence[tuple[str, str]],
-        epochs: int = 3,
+        pairs: Sequence[tuple[str, str]] | Sequence[tuple[str, str, str]],
+        epochs: int = 4,
         batch_size: int = 8,
         lr: float = 2e-5,
         temperature: float = 0.07,
         save_dir: Path = FINETUNED_DIR,
     ) -> dict[str, list[float]]:
-        """Fine-tune the Transformer bi-encoder using InfoNCE contrastive loss on (bug, code) pairs."""
+        """Fine-tune the Transformer bi-encoder using InfoNCE loss with optional same-repo hard negatives."""
         if not pairs:
             raise ValueError("Training pairs cannot be empty.")
 
         self.model.train()
-        optimizer = torch.optim.AdamW(self.model.parameters(), lr=lr, weight_decay=0.01)
+        # Freeze embeddings and lower layers on 12-layer backbones (e.g. UniXcoder) for fast, stable fine-tuning
+        num_layers = getattr(getattr(self.model, "config", None), "num_hidden_layers", 0)
+        if num_layers >= 12:
+            for name, param in self.model.named_parameters():
+                if "embeddings." in name or any(f"encoder.layer.{i}." in name for i in range(num_layers - 4)):
+                    param.requires_grad = False
+
+        trainable_params = [p for p in self.model.parameters() if p.requires_grad]
+        optimizer = torch.optim.AdamW(trainable_params, lr=lr, weight_decay=0.01)
         history: dict[str, list[float]] = {"epoch_loss": []}
 
         rng = np.random.default_rng(42)
         indices = np.arange(len(pairs))
+        has_hard_neg = len(pairs[0]) == 3
 
         for _epoch in range(epochs):
             rng.shuffle(indices)
@@ -144,19 +160,30 @@ class TransformerSemanticEncoder:
                 if len(batch_idx) < 2:
                     continue
                 queries = [pairs[i][0] for i in batch_idx]
-                docs = [pairs[i][1] for i in batch_idx]
+                pos_docs = [pairs[i][1] for i in batch_idx]
 
                 q_enc = self.tokenizer(
                     queries, padding=True, truncation=True, max_length=self.max_length, return_tensors="pt"
                 ).to(self.device)
-                d_enc = self.tokenizer(
-                    docs, padding=True, truncation=True, max_length=self.max_length, return_tensors="pt"
+                p_enc = self.tokenizer(
+                    pos_docs, padding=True, truncation=True, max_length=self.max_length, return_tensors="pt"
                 ).to(self.device)
 
                 q_vec = self._mean_pool(self.model(**q_enc).last_hidden_state, q_enc["attention_mask"])
-                d_vec = self._mean_pool(self.model(**d_enc).last_hidden_state, d_enc["attention_mask"])
+                p_vec = self._mean_pool(self.model(**p_enc).last_hidden_state, p_enc["attention_mask"])
 
-                logits = (q_vec @ d_vec.T) / temperature
+                if has_hard_neg:
+                    neg_docs = [pairs[i][2] for i in batch_idx]  # type: ignore[misc]
+                    n_enc = self.tokenizer(
+                        neg_docs, padding=True, truncation=True, max_length=self.max_length, return_tensors="pt"
+                    ).to(self.device)
+                    n_vec = self._mean_pool(self.model(**n_enc).last_hidden_state, n_enc["attention_mask"])
+                    # Concatenate positives + hard negatives so each query contrasts against in-batch + hard neg
+                    all_docs = torch.cat([p_vec, n_vec], dim=0)
+                    logits = (q_vec @ all_docs.T) / temperature
+                else:
+                    logits = (q_vec @ p_vec.T) / temperature
+
                 labels = torch.arange(len(batch_idx), device=self.device)
                 loss = F.cross_entropy(logits, labels)
 
@@ -170,6 +197,7 @@ class TransformerSemanticEncoder:
 
             avg_loss = total_loss / max(steps, 1)
             history["epoch_loss"].append(round(avg_loss, 5))
+            print(f"Epoch {_epoch + 1}/{epochs} - loss: {avg_loss:.5f}", flush=True)
 
         self.model.eval()
         save_dir.mkdir(parents=True, exist_ok=True)

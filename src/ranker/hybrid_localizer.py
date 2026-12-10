@@ -26,6 +26,20 @@ class RankedFile:
     neighbors: list[str]
 
 
+@dataclass
+class RankedFunction:
+    """Scored suspect function/method entity (file.py::qualname)."""
+
+    entity_id: str
+    file_path: str
+    qualname: str
+    start_line: int
+    end_line: int
+    total_score: float
+    semantic_score: float
+    dependency_score: float
+
+
 class LocalizationStrategy(Protocol):
     """Common interface for IRBaseline, GraphOnly, and HybridAI."""
 
@@ -117,17 +131,20 @@ class HybridAILocalizer:
 
     def __init__(
         self,
-        alpha_sem: float = 0.68,
-        beta_dep: float = 0.22,
-        gamma_hist: float = 0.10,
+        alpha_sem: float | None = None,
+        beta_dep: float | None = None,
+        gamma_hist: float | None = None,
         encoder: TransformerSemanticEncoder | None = None,
     ) -> None:
-        self.alpha_sem = alpha_sem
-        self.beta_dep = beta_dep
-        self.gamma_hist = gamma_hist
         self.encoder = encoder or TransformerSemanticEncoder()
         self.lexical_encoder = TFIDFEncoder()
         self.graph_ranker = GraphOnlyRanker()
+        if alpha_sem is None and beta_dep is None and gamma_hist is None and self.graph_ranker.learned_fusion:
+            self.alpha_sem, self.beta_dep, self.gamma_hist = self.graph_ranker.learned_fusion
+        else:
+            self.alpha_sem = 0.68 if alpha_sem is None else alpha_sem
+            self.beta_dep = 0.22 if beta_dep is None else beta_dep
+            self.gamma_hist = 0.10 if gamma_hist is None else gamma_hist
 
     @staticmethod
     def _summarize_code_for_semantic(file_path: str, source: str) -> str:
@@ -215,6 +232,56 @@ class HybridAILocalizer:
     ) -> list[RankedFile]:
         """Return the top-K suspect files ranked by Hybrid AI Bug Score."""
         return self.score_modules(bug_report, files, dep_graph, historical_risk)[:top_k]
+
+    def rank_functions(
+        self,
+        bug_report: BugReport,
+        dep_graph: DependencyGraph,
+        top_k: int = 10,
+    ) -> list[RankedFunction]:
+        """Rank function/method entities (file.py::qualname) using semantic + function-graph GCN."""
+        entities = [
+            ent for ent in dep_graph.functions.values() if "test" not in ent.file_path.lower()
+        ]
+        if not entities:
+            entities = list(dep_graph.functions.values())
+        if not entities:
+            return []
+
+        entity_ids = [e.entity_id for e in entities]
+        docs = [f"{e.entity_id}\n{e.source_code}" for e in entities]
+        dense_arr = self.encoder.score_documents(bug_report.full_text(), docs)
+        lex_arr = self.lexical_encoder.score_documents(bug_report.full_text(), docs)
+        if len(dense_arr) > 1 and float(np.ptp(dense_arr)) > 1e-6:
+            dense_arr = (dense_arr - float(np.min(dense_arr))) / float(np.ptp(dense_arr))
+        if len(lex_arr) > 1 and float(np.ptp(lex_arr)) > 1e-6:
+            lex_arr = (lex_arr - float(np.min(lex_arr))) / float(np.ptp(lex_arr))
+
+        sem_map = {
+            eid: float(0.60 * dense_arr[i] + 0.40 * lex_arr[i])
+            for i, eid in enumerate(entity_ids)
+        }
+        dep_map = self.graph_ranker.propagate(dep_graph.function_graph, entity_ids, seed_scores=sem_map)
+
+        ranked: list[RankedFunction] = []
+        for ent in entities:
+            s_sem = sem_map.get(ent.entity_id, 0.0)
+            s_dep = dep_map.get(ent.entity_id, 0.0)
+            total = 0.72 * s_sem + 0.28 * s_dep
+            ranked.append(
+                RankedFunction(
+                    entity_id=ent.entity_id,
+                    file_path=ent.file_path,
+                    qualname=ent.qualname,
+                    start_line=ent.start_line,
+                    end_line=ent.end_line,
+                    total_score=round(float(total), 6),
+                    semantic_score=round(s_sem, 6),
+                    dependency_score=round(s_dep, 6),
+                )
+            )
+        ranked.sort(key=lambda r: r.total_score, reverse=True)
+        return ranked[:top_k]
 
 
 class HybridAI(HybridAILocalizer):
