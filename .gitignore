@@ -3,6 +3,8 @@ __pycache__/
 *.pyc
 .pytest_cache/
 models/
+!models/rf_bug_predictor.joblib
+!models/trained_gnn_fusion.pt
 data/repos/
 data/uploads/
 data/bug_localization.db

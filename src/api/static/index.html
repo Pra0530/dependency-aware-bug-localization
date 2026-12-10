@@ -73,8 +73,8 @@
     main { max-width: 1260px; margin: 24px auto; padding: 0 24px 48px; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px; margin-bottom: 20px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -82,7 +82,10 @@
       padding: 18px 20px;
       box-shadow: 0 2px 8px rgba(35, 33, 30, 0.05);
       margin-bottom: 18px;
+      overflow: hidden;
+      min-width: 0;
     }
+    .table-wrap { width: 100%; overflow-x: auto; }
     .kpi {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -127,15 +130,16 @@
       font-weight: 600;
       cursor: pointer;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     th {
       text-align: left;
       background: var(--olive-soft);
       color: var(--text);
-      padding: 10px 12px;
+      padding: 8px 10px;
       border-bottom: 2px solid var(--olive);
+      white-space: nowrap;
     }
-    td { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
     .badge {
       display: inline-block;
       padding: 2px 9px;
@@ -241,21 +245,27 @@
       <div class="grid-2">
         <div class="card">
           <h2>Ranked Suspect Files</h2>
-          <table id="filesTable">
-            <thead><tr><th>#</th><th>File</th><th>Bug Score</th><th>Sem / Dep / Hist</th></tr></thead>
-            <tbody></tbody>
-          </table>
+          <div class="table-wrap">
+            <table id="filesTable">
+              <thead><tr><th>#</th><th>File</th><th>Bug Score</th><th>Sem / Dep / Hist</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
         </div>
         <div class="card">
           <h2>Function-Level Hotspots &amp; Prioritized Tests</h2>
-          <table id="funcsTable" style="margin-bottom:16px;">
-            <thead><tr><th>Function Entity</th><th>Lines</th><th>Score</th></tr></thead>
-            <tbody></tbody>
-          </table>
-          <table id="testsTable">
-            <thead><tr><th>Prioritized Test</th><th>Priority</th><th>Impacted By</th></tr></thead>
-            <tbody></tbody>
-          </table>
+          <div class="table-wrap">
+            <table id="funcsTable" style="margin-bottom:16px;">
+              <thead><tr><th>Function Entity</th><th>Lines</th><th>Score</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table id="testsTable">
+              <thead><tr><th>Prioritized Test</th><th>Priority</th><th>Impacted By</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -283,25 +293,33 @@
       <div class="grid-2">
         <div class="card">
           <h2>SWE-bench Lite Dataset Coverage (12 Projects)</h2>
-          <table id="dsTable"><thead><tr><th>Project</th><th>Cleaned Bugs</th></tr></thead><tbody></tbody></table>
+          <div class="table-wrap">
+            <table id="dsTable"><thead><tr><th>Project</th><th>Cleaned Bugs</th></tr></thead><tbody></tbody></table>
+          </div>
         </div>
         <div class="card">
           <h2>Strategy Comparison: IR vs ML vs Graph vs Hybrid AI</h2>
-          <table id="benchTable">
-            <thead><tr><th>Strategy</th><th>Top-1 (%)</th><th>Top-5 (%)</th><th>MRR</th><th>Test Red (%)</th><th>Fault Cov (%)</th></tr></thead>
-            <tbody></tbody>
-          </table>
+          <div class="table-wrap">
+            <table id="benchTable">
+              <thead><tr><th>Strategy</th><th>Top-1 (%)</th><th>Top-5 (%)</th><th>MRR</th><th>Test Red (%)</th><th>Fault Cov (%)</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h2>External Java &amp; Multi-Language Datasets (Defects4J / ManySStuBs4J / BugSwarm)</h2>
-          <table id="extDsTable"><thead><tr><th>Dataset</th><th>Status</th><th>Records</th></tr></thead><tbody></tbody></table>
+          <div class="table-wrap">
+            <table id="extDsTable"><thead><tr><th>Dataset</th><th>Status</th><th>Records</th></tr></thead><tbody></tbody></table>
+          </div>
         </div>
         <div class="card">
           <h2>Recent Predictions (SQLite Persistence)</h2>
-          <table id="histTable"><thead><tr><th>Project</th><th>Bug ID</th><th>Top-1 File</th><th>Score</th></tr></thead><tbody></tbody></table>
+          <div class="table-wrap">
+            <table id="histTable"><thead><tr><th>Project</th><th>Bug ID</th><th>Top-1 File</th><th>Score</th></tr></thead><tbody></tbody></table>
+          </div>
         </div>
       </div>
     </section>

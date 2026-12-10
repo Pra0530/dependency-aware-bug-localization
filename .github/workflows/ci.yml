@@ -66,6 +66,8 @@ jobs:
             });
 
       - name: Run Prioritized Pytest Subset (PR) or Full Suite (Push)
+        env:
+          HF_HUB_DISABLE_XET: "1"
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ] && [ -s evaluation/pr_bot/prioritized_tests.txt ]; then
             TARGETS=$(cat evaluation/pr_bot/prioritized_tests.txt)
