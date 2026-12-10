@@ -1,0 +1,1361 @@
+{
+  "dataset": "Defects4J",
+  "status": "available",
+  "record_count": 167,
+  "project_counts": {
+    "Lang": 61,
+    "Math": 106
+  },
+  "checked_urls": [
+    {
+      "project": "Lang",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/master/framework/projects/Lang/active-bugs.csv",
+      "status_code": 200,
+      "error": ""
+    },
+    {
+      "project": "Math",
+      "url": "https://raw.githubusercontent.com/rjust/defects4j/master/framework/projects/Math/active-bugs.csv",
+      "status_code": 200,
+      "error": ""
+    }
+  ],
+  "bugs": [
+    {
+      "project": "Lang",
+      "bug_id": 1,
+      "revision_id_buggy": "396afc3e4693cfee182efe582455f2d97058c068",
+      "revision_id_fixed": "d1a45e9738de5b3e299bb51e987565dcce55fee6",
+      "report_id": "LANG-747",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-747"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 3,
+      "revision_id_buggy": "64cfee77e333d0c31a0fde0abe6dac3d97b0f078",
+      "revision_id_fixed": "8a1042959df80c06dbfa83896594caa8e20ff9d6",
+      "report_id": "LANG-693",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-693"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 4,
+      "revision_id_buggy": "cd91a4f2cd0ced1178e8fd1f49229196eb88094c",
+      "revision_id_fixed": "0cdc976684efcf478397b68c1d54cefc87bb92c9",
+      "report_id": "LANG-882",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-882"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 5,
+      "revision_id_buggy": "bc255ccf5c239666ab54e5a31720d3f482ae78eb",
+      "revision_id_fixed": "4d46f014fb8ee44386feb5fec52509f35d0e36ea",
+      "report_id": "LANG-865",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-865"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 6,
+      "revision_id_buggy": "f5a83bb90cf7b318ac72823e6b99d01d060abe41",
+      "revision_id_fixed": "52bcd9b8e82d4d1d287b0d75df1e161aff8c65ab",
+      "report_id": "LANG-857",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-857"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 7,
+      "revision_id_buggy": "a7b467a74cbe1160d676dc070a19d19764e132a3",
+      "revision_id_fixed": "350cf8c2da08ccde6b4d71b19bb3df97256ea368",
+      "report_id": "LANG-822",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-822"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 8,
+      "revision_id_buggy": "cfab1e4fa19755d65de7b81206d86f9e98622d8e",
+      "revision_id_fixed": "04babff3798680e012646988841bcc710a9e3c54",
+      "report_id": "LANG-818",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-818"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 9,
+      "revision_id_buggy": "ad72b9f2bf37bd61af18bde67c1622d90a5d8766",
+      "revision_id_fixed": "65a6458eaa2e1f88278e4bb5753a68bd825e3a80",
+      "report_id": "LANG-832",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-832"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 10,
+      "revision_id_buggy": "192b1e1b6b96da05cb000b2c89b71467cbfaf245",
+      "revision_id_fixed": "ad72b9f2bf37bd61af18bde67c1622d90a5d8766",
+      "report_id": "LANG-831",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-831"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 11,
+      "revision_id_buggy": "27bcbcc728434ffb2c45e81c0e75e6a3d6da3441",
+      "revision_id_fixed": "4a65cb8da23d6667ac6f91775309b4da9b315d95",
+      "report_id": "LANG-807",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-807"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 12,
+      "revision_id_buggy": "1971d3ed8ba303eccc83935e352758ceca9f34d7",
+      "revision_id_fixed": "27bcbcc728434ffb2c45e81c0e75e6a3d6da3441",
+      "report_id": "LANG-805",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-805"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 13,
+      "revision_id_buggy": "81797ed4402a982f90bd903c7437aeea4e3933f5",
+      "revision_id_fixed": "e9429c05e1a4797383fb405928088d2f8563ff97",
+      "report_id": "LANG-788",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-788"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 14,
+      "revision_id_buggy": "a31570673477b8d8f4f0f2429002ec219e83369f",
+      "revision_id_fixed": "dfa6882a3b9ae6d17c386312ad5e5902d852fb4e",
+      "report_id": "LANG-786",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-786"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 15,
+      "revision_id_buggy": "e6a1d017b1aeca6986c5e8486c9f8ce6360872d4",
+      "revision_id_fixed": "c71d0f03dab384f98ef2c0ba0050822fba22a063",
+      "report_id": "LANG-775",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-775"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 16,
+      "revision_id_buggy": "c98fbe27b2822e669461a061ee916e7ce5bf188f",
+      "revision_id_fixed": "41326bf5266ecc6472bab28481b77cecd6f7fb5c",
+      "report_id": "LANG-746",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-746"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 17,
+      "revision_id_buggy": "8a3e8603455c6dbfc595ab7a7e4a32f171a8b245",
+      "revision_id_fixed": "2c1b5be146585dc8b27aedebca959f92da19094e",
+      "report_id": "LANG-720",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-720"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 19,
+      "revision_id_buggy": "23a71e792bf4ff7263d196047c2f378e888ce04f",
+      "revision_id_fixed": "8914d7f617f78aae8c85405856283c98d4e43990",
+      "report_id": "LANG-710",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-710"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 20,
+      "revision_id_buggy": "f5cb67acd964ee173967081205eb30c43ba585c3",
+      "revision_id_fixed": "a80f11cf9d02d2517c7f230f24949cbebaafc0c2",
+      "report_id": "LANG-703",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-703"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 21,
+      "revision_id_buggy": "a655a3fafbc535b09fa0596635d2c87cf48c428e",
+      "revision_id_fixed": "3e5d5dc9c0a5047152eedb802bc008ce78b8de0c",
+      "report_id": "LANG-677",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-677"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 22,
+      "revision_id_buggy": "7e8d044b7b8c6d2786a88f416d17eed2f472445c",
+      "revision_id_fixed": "2270d830fda743de1ce8a61e33b9542cb39a0f4b",
+      "report_id": "LANG-662",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-662"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 23,
+      "revision_id_buggy": "66e42dc8b43d37ff011de69586f8e6764c4b3164",
+      "revision_id_fixed": "249788d799ca1c3964062bdc5c19a51ecc05c2f7",
+      "report_id": "LANG-636",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-636"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 24,
+      "revision_id_buggy": "7df70a8c6b14452767ac932a14640e32a1dc16da",
+      "revision_id_fixed": "8e2f4ddb9a1ecd7a1bf7d752c2c891d630287036",
+      "report_id": "LANG-664",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-664"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 26,
+      "revision_id_buggy": "f7f19a3d2f98f48924d38fec2308dc3db83445d8",
+      "revision_id_fixed": "14a0cc2a9baf84a97348263975082ef3857daf97",
+      "report_id": "LANG-645",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-645"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 27,
+      "revision_id_buggy": "bbcba273ad4322e76a90bcb867cbea108134717c",
+      "revision_id_fixed": "50c1fdecb4ed33ec1bb0d449f294c299d5369701",
+      "report_id": "LANG-638",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-638"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 28,
+      "revision_id_buggy": "c0041cafc2fda3fb437009d5417ba5ebeb32ad35",
+      "revision_id_fixed": "bef3eb6ed060d5ae14da6ce5a1909675b8cf5650",
+      "report_id": "LANG-617",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-617"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 29,
+      "revision_id_buggy": "2d9a9ae59fd3b753e05903f63641eff1203f1bd1",
+      "revision_id_fixed": "eb79f7c6f37d0d9c4d9252b1020bc19a617a4d23",
+      "report_id": "LANG-624",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-624"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 30,
+      "revision_id_buggy": "79f7a7ef529ae656a80f7e331f75e79999cef7ea",
+      "revision_id_fixed": "bc52782cd84f4356d2984e1aa01806f81754eb08",
+      "report_id": "LANG-607",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-607"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 31,
+      "revision_id_buggy": "8a8859cb88a49a8b967217bfc1daafe0805e7c86",
+      "revision_id_fixed": "1ced894df70d66f3a786c2c8cd6e23e0d4263d91",
+      "report_id": "LANG-607",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-607"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 32,
+      "revision_id_buggy": "2fb9e71da695f4ffc1d390209944399b12c53a5d",
+      "revision_id_fixed": "1f35e7c99b66b8d46c4ad96558e694a10aa38062",
+      "report_id": "LANG-586",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-586"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 33,
+      "revision_id_buggy": "5d5a31a8274ff7e8219ee87fdd15b48c2184ccc0",
+      "revision_id_fixed": "8f675dd3cbfb8f552bdbbe1cfc646ba5b367983b",
+      "report_id": "LANG-587",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-587"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 34,
+      "revision_id_buggy": "5c3ec55e15922c58bb2f39145de9fe641840bb50",
+      "revision_id_fixed": "a2bb711aee6621b21cdd22e6d7e4bff2f7236235",
+      "report_id": "LANG-586",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-586"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 35,
+      "revision_id_buggy": "a5dc7f1e68f735d0f989a10c521bbc0f6c1ef3ae",
+      "revision_id_fixed": "54c0f6ba9e6555146d0dad51bcb5c4ec581e21da",
+      "report_id": "LANG-571",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-571"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 36,
+      "revision_id_buggy": "506bd018b3ca638cd0c9d1bdad627f6468a05bee",
+      "revision_id_fixed": "26bc3fe010d5154d3ccac526ec22c429fc3af499",
+      "report_id": "LANG-521",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-521"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 37,
+      "revision_id_buggy": "eb2b517b466efb38d591be80728924fb22745333",
+      "revision_id_fixed": "2f8f67ab2939f1c23f09c8764e04ea2da0479332",
+      "report_id": "LANG-567",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-567"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 38,
+      "revision_id_buggy": "91ac16e0b4a74b437d86c2dd7a47272105b4317c",
+      "revision_id_fixed": "825481f019e4482e5ea74d5b0b5e5c438535cb68",
+      "report_id": "LANG-538",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-538"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 39,
+      "revision_id_buggy": "dafb8e85dcb76a299c6add11ecb62acf702d6c2a",
+      "revision_id_fixed": "56550bf2779990da78d2bac1d8287c8a693c6e4b",
+      "report_id": "LANG-552",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-552"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 40,
+      "revision_id_buggy": "7d3fbbfd43ec66fab190b29db9f7e157791de37f",
+      "revision_id_fixed": "711e204e73f24e32acb3727a5d9d3b351b6639d1",
+      "report_id": "LANG-432",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-432"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 41,
+      "revision_id_buggy": "bb8709f3e30e7c13530dfef458a4c370783de2be",
+      "revision_id_fixed": "2dc56182579703153e5c9886b3ecd22bbc348b49",
+      "report_id": "LANG-535",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-535"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 42,
+      "revision_id_buggy": "00fee20efcd5d1e79cfcac501f19f2163a34fd09",
+      "revision_id_fixed": "c0683957931ffa3df218ff68ca31e257174a6466",
+      "report_id": "LANG-480",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-480"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 43,
+      "revision_id_buggy": "eb8b39b145d863e8fca833c13479e466ad405c61",
+      "revision_id_fixed": "a38e2e942d622c1a84ed35bedb9aba045db7ab79",
+      "report_id": "LANG-477",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-477"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 44,
+      "revision_id_buggy": "9d8846081ae80d36ca8da223dac2d1e116b0af33",
+      "revision_id_fixed": "0d0061f247b9c28b59b1af7e7a10def74718ac94",
+      "report_id": "LANG-457",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-457"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 45,
+      "revision_id_buggy": "04f767b393b5849185f4ddf8f7ae8fc0b255e9bf",
+      "revision_id_fixed": "4342bd5d69d122a16c735416039b4b2ca27897ad",
+      "report_id": "LANG-419",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-419"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 46,
+      "revision_id_buggy": "65b5dc69db3bfd08b4392dcee16fa0542b097812",
+      "revision_id_fixed": "dd0deed066e728d7b09e5fd69855c5ad7bf6bdb4",
+      "report_id": "LANG-421",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-421"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 47,
+      "revision_id_buggy": "2e8e3f46ba0a41d95c38875cf6a7153816262123",
+      "revision_id_fixed": "1fe5439baf32af2114958e3cfc3512bd72c84773",
+      "report_id": "LANG-412",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-412"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 49,
+      "revision_id_buggy": "dab1bdfc0fec1d45def7d4e4870dc207bd954686",
+      "revision_id_fixed": "673385b43d0d5783039242460ba1c12b3f1f4e92",
+      "report_id": "LANG-380",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-380"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 50,
+      "revision_id_buggy": "43cf3f491e7b9b42dc4a5fa4d7bc00cef1d38f7e",
+      "revision_id_fixed": "127e6e338f088b82eea1967d31c1abf8d51a364f",
+      "report_id": "LANG-368",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-368"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 51,
+      "revision_id_buggy": "9da40ba6b5bcc7b6071fa7fe11eaeb1b97e53d81",
+      "revision_id_fixed": "796b898281af571a510d96487dcd95699ac1e435",
+      "report_id": "LANG-365",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-365"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 52,
+      "revision_id_buggy": "ed7e9b43494e490a51c25c410b2950005fd685ea",
+      "revision_id_fixed": "c22d9d59e5b86c33f91d7fa93d71cdc514c2edd9",
+      "report_id": "LANG-363",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-363"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 53,
+      "revision_id_buggy": "2dfca4a424fe60e2bbb99cf5e0a5f9352142cc08",
+      "revision_id_fixed": "050fe8e916507c9716983868284d64e58c1b56d2",
+      "report_id": "LANG-346",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-346"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 54,
+      "revision_id_buggy": "77a3c20bc0f30ca44f30aadad7f8ef0bc2528d0b",
+      "revision_id_fixed": "75d931a3264b73caa9cdd7d3373375cc33008ddf",
+      "report_id": "LANG-328",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-328"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 55,
+      "revision_id_buggy": "de4952beaffe469b05f545b90344675e1889cb48",
+      "revision_id_fixed": "b16235ad108c4fcdb7117493394d26d2f0faeace",
+      "report_id": "LANG-315",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-315"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 56,
+      "revision_id_buggy": "c47d6ce5343fbe1807c2c927bfb10a4792a43ff9",
+      "revision_id_fixed": "e9e167f9ebc7a73c5847745688ae127ecff6e2b1",
+      "report_id": "LANG-303",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-303"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 57,
+      "revision_id_buggy": "848a8144bc42fddbbc466a38a897f5c09f0d49e2",
+      "revision_id_fixed": "cf20d13c64da51becd1351befe02a06144fd6fc1",
+      "report_id": "LANG-304",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-304"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 58,
+      "revision_id_buggy": "868dd284443b6f950a2f360b0422dbf09a599ae9",
+      "revision_id_fixed": "15360774099b2a7230e020751acdf6979b6e3f58",
+      "report_id": "LANG-300",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-300"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 59,
+      "revision_id_buggy": "aaaa779108e445c028e91372a8c8709c7746cf72",
+      "revision_id_fixed": "9b0b19a9162ae8d217b06716962b982703ab4d1b",
+      "report_id": "LANG-299",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-299"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 60,
+      "revision_id_buggy": "8e52e2169b20f7bc3c6c520d4f0c98e5bf06b076",
+      "revision_id_fixed": "1a158281aa058ee2dc9cfae3b56012a9f92f3b2b",
+      "report_id": "LANG-295",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-295"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 61,
+      "revision_id_buggy": "d8b6f5b5c6b92adff8965ab634b672e7b333f583",
+      "revision_id_fixed": "8e52e2169b20f7bc3c6c520d4f0c98e5bf06b076",
+      "report_id": "LANG-294",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-294"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 62,
+      "revision_id_buggy": "8fde2caf64c323eb0422f7547de14ca7b1ee7a54",
+      "revision_id_fixed": "d8b6f5b5c6b92adff8965ab634b672e7b333f583",
+      "report_id": "LANG-292",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-292"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 63,
+      "revision_id_buggy": "e91541fcbd89dc0567281127c950a8d9ead7189b",
+      "revision_id_fixed": "1d5c03fac601d6ce291c3fe3e5e51a11881e2fc0",
+      "report_id": "LANG-281",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-281"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 64,
+      "revision_id_buggy": "d9c6932a6e2b27d56ebb665c152f9f7dca759a8a",
+      "revision_id_fixed": "07b7795b336b301def8a7dc6059c8e616ce5582e",
+      "report_id": "LANG-259",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-259"
+    },
+    {
+      "project": "Lang",
+      "bug_id": 65,
+      "revision_id_buggy": "c62bd307657aab6bf4be06e5c4c232195f6620f9",
+      "revision_id_fixed": "9cbf70d82285d7ebdd190f7cd59f2a9d82a09c61",
+      "report_id": "LANG-59",
+      "report_url": "https://issues.apache.org/jira/browse/LANG-59"
+    },
+    {
+      "project": "Math",
+      "bug_id": 1,
+      "revision_id_buggy": "d7fd760eb8c5ba8dc7bc30fd565575f2547e0c86",
+      "revision_id_fixed": "86545dab3ed57872ad98b23e46924d67ddad03fc",
+      "report_id": "MATH-996",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-996"
+    },
+    {
+      "project": "Math",
+      "bug_id": 2,
+      "revision_id_buggy": "6d66a863b5c0049926330ef217accba4e022a1db",
+      "revision_id_fixed": "f1467e45ab538789090f968f549f88bd0b8c26c7",
+      "report_id": "MATH-1021",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-1021"
+    },
+    {
+      "project": "Math",
+      "bug_id": 3,
+      "revision_id_buggy": "7cdc540aa6dd90cc4479ce44d033f492637cfcf7",
+      "revision_id_fixed": "91d280b7300b0f601cd76a880c26784a822f96b8",
+      "report_id": "MATH-1005",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-1005"
+    },
+    {
+      "project": "Math",
+      "bug_id": 4,
+      "revision_id_buggy": "0ee817712b9e8330fdfd6985752aa8f1b25ba9d9",
+      "revision_id_fixed": "d270055e874148a2742604be36ab977eec030fba",
+      "report_id": "MATH-988",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-988"
+    },
+    {
+      "project": "Math",
+      "bug_id": 5,
+      "revision_id_buggy": "8c2199df0f613c63bd362303c953cee66712d56c",
+      "revision_id_fixed": "724795b5513651e1e34fae3904d1b58229ce9c17",
+      "report_id": "MATH-934",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-934"
+    },
+    {
+      "project": "Math",
+      "bug_id": 6,
+      "revision_id_buggy": "4e4e8fad43b1b105395d56d9bae98297d3fefdb1",
+      "revision_id_fixed": "f83bbc1d68bd457dfccd370afb248126ce031eb6",
+      "report_id": "MATH-949",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-949"
+    },
+    {
+      "project": "Math",
+      "bug_id": 7,
+      "revision_id_buggy": "d18a6b851035818e38637a7b2f60e6f5c6367480",
+      "revision_id_fixed": "424cbd201ca5969181d68cff99d8b9b77a41cefe",
+      "report_id": "MATH-950",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-950"
+    },
+    {
+      "project": "Math",
+      "bug_id": 8,
+      "revision_id_buggy": "f00bd95151792341002bf4e987f403f0124bb323",
+      "revision_id_fixed": "0d057fc6dc9fac9e16c01e3647c2201281310a6a",
+      "report_id": "MATH-942",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-942"
+    },
+    {
+      "project": "Math",
+      "bug_id": 9,
+      "revision_id_buggy": "43a6f15a1af977d6bf950dca17ab248e72ad8e95",
+      "revision_id_fixed": "73605560b9f0205ac641ec602145756305a41f79",
+      "report_id": "MATH-938",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-938"
+    },
+    {
+      "project": "Math",
+      "bug_id": 10,
+      "revision_id_buggy": "2edd83f5f5009f3ceba55f45d17b351effe65414",
+      "revision_id_fixed": "48dde3784e22e6cf886521e7ae17a327a461688e",
+      "report_id": "MATH-935",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-935"
+    },
+    {
+      "project": "Math",
+      "bug_id": 11,
+      "revision_id_buggy": "fea4dd914bebc7eb4f2b4ec8086f4241a9bd28e6",
+      "revision_id_fixed": "cedf0d27f9e9341a9e9fa8a192735a0c2e11be40",
+      "report_id": "MATH-929",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-929"
+    },
+    {
+      "project": "Math",
+      "bug_id": 12,
+      "revision_id_buggy": "42673df5b72ca93fa4dbac6fdb0dec19e0ed6992",
+      "revision_id_fixed": "185e3033ef43527a729c9dda5d57ed0537921a27",
+      "report_id": "MATH-927",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-927"
+    },
+    {
+      "project": "Math",
+      "bug_id": 13,
+      "revision_id_buggy": "b07ecae3d60c4f0233f1a1d97eb35d4a678f39aa",
+      "revision_id_fixed": "2836a6f9efcd30effe2f1125d47c38f62f96ed09",
+      "report_id": "MATH-924",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-924"
+    },
+    {
+      "project": "Math",
+      "bug_id": 14,
+      "revision_id_buggy": "ace42058d67a52fb362543c5cf5aca64cf8de3e8",
+      "revision_id_fixed": "b07ecae3d60c4f0233f1a1d97eb35d4a678f39aa",
+      "report_id": "MATH-924",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-924"
+    },
+    {
+      "project": "Math",
+      "bug_id": 15,
+      "revision_id_buggy": "4673043763616457113c70219e1950818ced847b",
+      "revision_id_fixed": "6844aba987aaf32c85a4eb3fba3f6ccf9d7c8db6",
+      "report_id": "MATH-904",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-904"
+    },
+    {
+      "project": "Math",
+      "bug_id": 16,
+      "revision_id_buggy": "9e75d6faa92de5d0046f8b5957f9f0bee57e8e3f",
+      "revision_id_fixed": "46ed0af1c2d274d273b1b3ac89e61e62ba98cefa",
+      "report_id": "MATH-905",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-905"
+    },
+    {
+      "project": "Math",
+      "bug_id": 17,
+      "revision_id_buggy": "0912bac5201d98af64a832766146797a9d75bb6f",
+      "revision_id_fixed": "5b9302d5be3c35f6336ebb6b7f6cbfe732761d72",
+      "report_id": "MATH-778",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-778"
+    },
+    {
+      "project": "Math",
+      "bug_id": 18,
+      "revision_id_buggy": "678377a1e84797e74daf1f5eb835882af9b172dc",
+      "revision_id_fixed": "329cf9e8e643160e4da6fd8622aa5a3b3905fb69",
+      "report_id": "MATH-867",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-867"
+    },
+    {
+      "project": "Math",
+      "bug_id": 19,
+      "revision_id_buggy": "abe53a537b4d19a878e8de3735393e0c4e85aa7e",
+      "revision_id_fixed": "b55e020684e54bd3d339572f1ef3543be360b6eb",
+      "report_id": "MATH-865",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-865"
+    },
+    {
+      "project": "Math",
+      "bug_id": 20,
+      "revision_id_buggy": "ce118ef14a28d06f69b571186fdef6670c6d9bb5",
+      "revision_id_fixed": "abe53a537b4d19a878e8de3735393e0c4e85aa7e",
+      "report_id": "MATH-864",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-864"
+    },
+    {
+      "project": "Math",
+      "bug_id": 21,
+      "revision_id_buggy": "8469bc496c0f6f629b0f6406e11bc8ad5a93b0b4",
+      "revision_id_fixed": "621bbb8fc7ef562d86e18bbc28c5d4f25a68b442",
+      "report_id": "MATH-789",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-789"
+    },
+    {
+      "project": "Math",
+      "bug_id": 22,
+      "revision_id_buggy": "2d2912e4a1cca5b62d283390c5220ba560b902ae",
+      "revision_id_fixed": "66dece126a7a3130cc79b44e0527b8b5eea41bcc",
+      "report_id": "MATH-859",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-859"
+    },
+    {
+      "project": "Math",
+      "bug_id": 23,
+      "revision_id_buggy": "ad923872f34675312d7ca774512d2e28e0052501",
+      "revision_id_fixed": "ac597cc1720cd06840486b309b6deefb09123982",
+      "report_id": "MATH-855",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-855"
+    },
+    {
+      "project": "Math",
+      "bug_id": 24,
+      "revision_id_buggy": "04b34cc1a560fd334c5602c62fc6efdcb8f90581",
+      "revision_id_fixed": "350f726ce591004a795c3a241540887e79c3c7bc",
+      "report_id": "MATH-855",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-855"
+    },
+    {
+      "project": "Math",
+      "bug_id": 25,
+      "revision_id_buggy": "91d24dcb6f558fdbd0e75875ade025ce81f26c90",
+      "revision_id_fixed": "7994d3ee9d49098dcffb0c5470714076305e38cf",
+      "report_id": "MATH-844",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-844"
+    },
+    {
+      "project": "Math",
+      "bug_id": 26,
+      "revision_id_buggy": "63a48705a496bf2506121dcddbd8cac2a78f877c",
+      "revision_id_fixed": "d7c0f27e9fac104f613dcb672c243d3dc7eaf655",
+      "report_id": "MATH-836",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-836"
+    },
+    {
+      "project": "Math",
+      "bug_id": 27,
+      "revision_id_buggy": "a49e443c44766df45d254e13bea377d4133f5ee6",
+      "revision_id_fixed": "63a48705a496bf2506121dcddbd8cac2a78f877c",
+      "report_id": "MATH-835",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-835"
+    },
+    {
+      "project": "Math",
+      "bug_id": 28,
+      "revision_id_buggy": "107d7f3ea8db440cb2f0a9d626c87a34ad061bae",
+      "revision_id_fixed": "a49e443c44766df45d254e13bea377d4133f5ee6",
+      "report_id": "MATH-828",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-828"
+    },
+    {
+      "project": "Math",
+      "bug_id": 29,
+      "revision_id_buggy": "6ffc68337fb475d9423ba028e5b4caf78dd805ce",
+      "revision_id_fixed": "069590396c90a47773dce88316d3eca2c7862a14",
+      "report_id": "MATH-803",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-803"
+    },
+    {
+      "project": "Math",
+      "bug_id": 30,
+      "revision_id_buggy": "a40ad8af53e6607a1dec7364cb9fdca03ac44b59",
+      "revision_id_fixed": "33169dcf75724f6190b5c14148553b52899936e0",
+      "report_id": "MATH-790",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-790"
+    },
+    {
+      "project": "Math",
+      "bug_id": 31,
+      "revision_id_buggy": "282f7175a4d8944e4744cdc8307e58b1efd19e72",
+      "revision_id_fixed": "3a08bfa6d8f4260c133d2b0054c0e4cad592b03c",
+      "report_id": "MATH-718",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-718"
+    },
+    {
+      "project": "Math",
+      "bug_id": 32,
+      "revision_id_buggy": "8f423828e0d9f34896f87d803c559adf2d953f30",
+      "revision_id_fixed": "dd6cefb0ccb596d0597e2a9991766e109153ab25",
+      "report_id": "MATH-780",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-780"
+    },
+    {
+      "project": "Math",
+      "bug_id": 33,
+      "revision_id_buggy": "450456208cf75b865fd3c0878b6b4f70f6b329b1",
+      "revision_id_fixed": "3c4cb189cc91c5ca78cab3ba95dc82bee715d39a",
+      "report_id": "MATH-781",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-781"
+    },
+    {
+      "project": "Math",
+      "bug_id": 34,
+      "revision_id_buggy": "0d61a96330afa923801c585c7d60be48b26e99b2",
+      "revision_id_fixed": "ebadb558aaac32dd82e1355a915d42c521a3e740",
+      "report_id": "MATH-779",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-779"
+    },
+    {
+      "project": "Math",
+      "bug_id": 35,
+      "revision_id_buggy": "c016eb832b7ceedadcce85fb8fc7864611d7a0ef",
+      "revision_id_fixed": "b9ca51f09f38e5a4d73bcdafd09080c91670379c",
+      "report_id": "MATH-776",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-776"
+    },
+    {
+      "project": "Math",
+      "bug_id": 36,
+      "revision_id_buggy": "57a0248da2129e0a2244385a4574d7434682f3f0",
+      "revision_id_fixed": "8a83581eaf0fb46000ffe3093b8b4152dcc18b91",
+      "report_id": "MATH-744",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-744"
+    },
+    {
+      "project": "Math",
+      "bug_id": 37,
+      "revision_id_buggy": "7dc0c33e7c50bbfe160f72cdc71ea18ae731eaea",
+      "revision_id_fixed": "95d15eff45cfcf40871d950c8ffecba2d95d63f9",
+      "report_id": "MATH-722",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-722"
+    },
+    {
+      "project": "Math",
+      "bug_id": 38,
+      "revision_id_buggy": "d277738885e78a9339f12ebf10c3c26eb538c1cf",
+      "revision_id_fixed": "0093f7b0a2a9e06ec5b5e1e551676269171c3e3d",
+      "report_id": "MATH-728",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-728"
+    },
+    {
+      "project": "Math",
+      "bug_id": 39,
+      "revision_id_buggy": "ead76ad6aceb93de5bcef423ace01650f0558804",
+      "revision_id_fixed": "d277738885e78a9339f12ebf10c3c26eb538c1cf",
+      "report_id": "MATH-727",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-727"
+    },
+    {
+      "project": "Math",
+      "bug_id": 40,
+      "revision_id_buggy": "b241c3962faa9b71726ce47d9315c2af0d5c8ad7",
+      "revision_id_fixed": "faa7785779c79578e38336853cb9de5abfae4813",
+      "report_id": "MATH-716",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-716"
+    },
+    {
+      "project": "Math",
+      "bug_id": 41,
+      "revision_id_buggy": "d099c7c3436bd43094e7b3087c64e0552cfbec5b",
+      "revision_id_fixed": "3f645310b52358ebdd36e8afa0f8ee98aadfabdd",
+      "report_id": "MATH-704",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-704"
+    },
+    {
+      "project": "Math",
+      "bug_id": 42,
+      "revision_id_buggy": "f14fdb5447f4ed1e103db2cecc148f391294f342",
+      "revision_id_fixed": "f656676e3a9a9611c368d1da462ed0ce5c93308d",
+      "report_id": "MATH-713",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-713"
+    },
+    {
+      "project": "Math",
+      "bug_id": 43,
+      "revision_id_buggy": "92790191d091c7d01e8f227def0ce168497b5b49",
+      "revision_id_fixed": "118f0cc0856afa4c61113fe5a742d11bc35a34d1",
+      "report_id": "MATH-691",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-691"
+    },
+    {
+      "project": "Math",
+      "bug_id": 44,
+      "revision_id_buggy": "3e6a8820703bbdeb97825db66daecf5c4410bde6",
+      "revision_id_fixed": "7980a24266d463bacc8f1271a83865a7d5638891",
+      "report_id": "MATH-695",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-695"
+    },
+    {
+      "project": "Math",
+      "bug_id": 45,
+      "revision_id_buggy": "004b8958d7dcf5e6054400a154b82d993b63d93b",
+      "revision_id_fixed": "5e6389761c6575f815a5ac91a22c4ecc48596729",
+      "report_id": "MATH-679",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-679"
+    },
+    {
+      "project": "Math",
+      "bug_id": 46,
+      "revision_id_buggy": "32b0f7336b7627bc6e471a1091dfb2712b613eee",
+      "revision_id_fixed": "97b440fc8e6ce8129bc2c32f23ac4d43a5d012fa",
+      "report_id": "MATH-657",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-657"
+    },
+    {
+      "project": "Math",
+      "bug_id": 47,
+      "revision_id_buggy": "6a895ec220feeae0a8798169290c8777ab4fddfc",
+      "revision_id_fixed": "32b0f7336b7627bc6e471a1091dfb2712b613eee",
+      "report_id": "MATH-657",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-657"
+    },
+    {
+      "project": "Math",
+      "bug_id": 48,
+      "revision_id_buggy": "f78206e0658d13a73f6776779139b3ee5bd62528",
+      "revision_id_fixed": "c0b4954297ce01b64487c09a1dcfcc0124f7053b",
+      "report_id": "MATH-631",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-631"
+    },
+    {
+      "project": "Math",
+      "bug_id": 49,
+      "revision_id_buggy": "7c6dd40b330d85ae718e867c4d5cee0b1c4f317b",
+      "revision_id_fixed": "6983d81680483705c0e2cf4d62b15feba4e6e3ab",
+      "report_id": "MATH-645",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-645"
+    },
+    {
+      "project": "Math",
+      "bug_id": 50,
+      "revision_id_buggy": "565b6b527fd62a97fb9f8ded6c75b97f595cb33f",
+      "revision_id_fixed": "ebc61de97f41e6beabb07c8418dc1ab2cf5e5ce3",
+      "report_id": "MATH-631",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-631"
+    },
+    {
+      "project": "Math",
+      "bug_id": 51,
+      "revision_id_buggy": "d451a1fb921f7dec1bde47a05a37fbed4df5a1ba",
+      "revision_id_fixed": "334c01e6eba6ef9ce263577f63f2094fc98c2c81",
+      "report_id": "MATH-631",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-631"
+    },
+    {
+      "project": "Math",
+      "bug_id": 52,
+      "revision_id_buggy": "3defe7345d95fc5d4741b1990d1a5debd2800d8d",
+      "revision_id_fixed": "8b41800046f1d336865b48ea4bc65522ebb3e6ea",
+      "report_id": "MATH-639",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-639"
+    },
+    {
+      "project": "Math",
+      "bug_id": 53,
+      "revision_id_buggy": "fe761c28ceca03d859ec34273798d67d85bd704b",
+      "revision_id_fixed": "2123f7805b1b7aa7f6651f96342e7ef188ff763e",
+      "report_id": "MATH-618",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-618"
+    },
+    {
+      "project": "Math",
+      "bug_id": 54,
+      "revision_id_buggy": "1df5ae529c2e21a9ba87ba8a2701994a4c6a3d75",
+      "revision_id_fixed": "ec6dbad43a1f82f61ec6dbd43fd7766e92762e52",
+      "report_id": "MATH-567",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-567"
+    },
+    {
+      "project": "Math",
+      "bug_id": 55,
+      "revision_id_buggy": "ba0cf0e41b9d170d649f567fe8c65895eac182c8",
+      "revision_id_fixed": "fbbb96eb1784f1e7f8ac1ffc5c66fffa227206b2",
+      "report_id": "MATH-554",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-554"
+    },
+    {
+      "project": "Math",
+      "bug_id": 56,
+      "revision_id_buggy": "3f53445d1173ae53cf07d056f8b6cbf5dc5afff0",
+      "revision_id_fixed": "368f17d194d3d03c73cc459f1af6fcc1a1b7d598",
+      "report_id": "MATH-552",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-552"
+    },
+    {
+      "project": "Math",
+      "bug_id": 57,
+      "revision_id_buggy": "35a0923edfe498c58bfb1e86099fed85fde0c353",
+      "revision_id_fixed": "b6bf8f418ade5fc981f66109c0a2e5af512ac9c0",
+      "report_id": "MATH-546",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-546"
+    },
+    {
+      "project": "Math",
+      "bug_id": 58,
+      "revision_id_buggy": "73a227619d6671f69f9dcfb614f1b6abd83e2d62",
+      "revision_id_fixed": "26a610776cefacb898994e8e4ea493b6b1263022",
+      "report_id": "MATH-519",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-519"
+    },
+    {
+      "project": "Math",
+      "bug_id": 59,
+      "revision_id_buggy": "30d4ad86064c749ced4579cb5602f90c1d7ac80c",
+      "revision_id_fixed": "6d6649ef6932053a9cb1854cec65b60b1e445999",
+      "report_id": "MATH-482",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-482"
+    },
+    {
+      "project": "Math",
+      "bug_id": 60,
+      "revision_id_buggy": "0615bf8dc027bc72f1bda3395a640f5bd96b99a1",
+      "revision_id_fixed": "5fe9b36c454f8a38416a96455da6ffeadbbe8a37",
+      "report_id": "MATH-414",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-414"
+    },
+    {
+      "project": "Math",
+      "bug_id": 61,
+      "revision_id_buggy": "0b7b9257fba7f77bda69f004bcea11c1ee9707ae",
+      "revision_id_fixed": "4cc9a49db12026d043824fbad036918189b43fe8",
+      "report_id": "MATH-349",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-349"
+    },
+    {
+      "project": "Math",
+      "bug_id": 62,
+      "revision_id_buggy": "8232bfbdedede1e3cc875b3164eda6ad37c19b63",
+      "revision_id_fixed": "51aa6e6ca29a8265784c037bc3a42455329ee4ab",
+      "report_id": "MATH-413",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-413"
+    },
+    {
+      "project": "Math",
+      "bug_id": 63,
+      "revision_id_buggy": "9f631fecc80e69a15db3f92e3301fed9836ec8e3",
+      "revision_id_fixed": "495f04bcda902b73118cc6b30afd36465762b259",
+      "report_id": "MATH-370",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-370"
+    },
+    {
+      "project": "Math",
+      "bug_id": 64,
+      "revision_id_buggy": "31fef8fab1db1629eda5a118ad8669acee10f4f7",
+      "revision_id_fixed": "784e4f69ec67d511a0620a2b030688f186ebb959",
+      "report_id": "MATH-405",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-405"
+    },
+    {
+      "project": "Math",
+      "bug_id": 65,
+      "revision_id_buggy": "b3777d116ef961d0f1f3bb5575e3856668e48d81",
+      "revision_id_fixed": "c640932de203b33683679879cdf4b1b637d473d3",
+      "report_id": "MATH-377",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-377"
+    },
+    {
+      "project": "Math",
+      "bug_id": 66,
+      "revision_id_buggy": "7572385a7e595c72856124485f1ec088df929975",
+      "revision_id_fixed": "962315ba9322bb96d5b1941c4272501cc7cc050e",
+      "report_id": "MATH-395",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-395"
+    },
+    {
+      "project": "Math",
+      "bug_id": 67,
+      "revision_id_buggy": "1a637a4458443361f50b77b085bda23162ddf818",
+      "revision_id_fixed": "d4b02f6a3a90cb468731d6156d571d284bd070b1",
+      "report_id": "MATH-393",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-393"
+    },
+    {
+      "project": "Math",
+      "bug_id": 68,
+      "revision_id_buggy": "24e05bf7e94edc4eca020a685010246b8b7788d1",
+      "revision_id_fixed": "24218a5278ca3d99c209efc990d16048e29c8536",
+      "report_id": "MATH-362",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-362"
+    },
+    {
+      "project": "Math",
+      "bug_id": 69,
+      "revision_id_buggy": "eb74f8f418f9da4adb52628fe775022efc4b0467",
+      "revision_id_fixed": "bb005b56ca0739c4c212804ba7a483c8164e78f1",
+      "report_id": "MATH-371",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-371"
+    },
+    {
+      "project": "Math",
+      "bug_id": 70,
+      "revision_id_buggy": "58f8b21d3587e1419f0a421731280f84a8c0afe4",
+      "revision_id_fixed": "f4a4464beea8118386b84bace4b08e6c16443dab",
+      "report_id": "MATH-369",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-369"
+    },
+    {
+      "project": "Math",
+      "bug_id": 71,
+      "revision_id_buggy": "7d81702ace2819d326bbe49c8249cae60850cc0c",
+      "revision_id_fixed": "061f50175cf7047856a934f9a827dbe6fd818334",
+      "report_id": "MATH-358",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-358"
+    },
+    {
+      "project": "Math",
+      "bug_id": 72,
+      "revision_id_buggy": "f6dd42b4fc01d1bef5392b6f19b6bcbafee27637",
+      "revision_id_fixed": "a0b4b4b79865987b93cea23a9a81a63d6a020351",
+      "report_id": "MATH-344",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-344"
+    },
+    {
+      "project": "Math",
+      "bug_id": 73,
+      "revision_id_buggy": "05361c5a3409a9ca8e4e3438eb87d1cd55b713a8",
+      "revision_id_fixed": "f6dd42b4fc01d1bef5392b6f19b6bcbafee27637",
+      "report_id": "MATH-343",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-343"
+    },
+    {
+      "project": "Math",
+      "bug_id": 74,
+      "revision_id_buggy": "e00564e3b7f437b0771eedd72d24082e8219a077",
+      "revision_id_fixed": "8dd2239074e3e1bbadc9f6ce55cd2c2b02a7c9fc",
+      "report_id": "MATH-338",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-338"
+    },
+    {
+      "project": "Math",
+      "bug_id": 75,
+      "revision_id_buggy": "b2f3f6db411099f91a5436a4f88344ccc1f8d166",
+      "revision_id_fixed": "6dd3724b9b5e29a9bd9f404d28d0cf6d43ccfe95",
+      "report_id": "MATH-329",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-329"
+    },
+    {
+      "project": "Math",
+      "bug_id": 76,
+      "revision_id_buggy": "81ae49bafe9c051390770af601265aec462fc254",
+      "revision_id_fixed": "b2f3f6db411099f91a5436a4f88344ccc1f8d166",
+      "report_id": "MATH-320",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-320"
+    },
+    {
+      "project": "Math",
+      "bug_id": 77,
+      "revision_id_buggy": "3c122e41b14ccc72b3952b6ac5a13801962f5438",
+      "revision_id_fixed": "ce185345fa26d4f96979cbebfbb0e9def817305f",
+      "report_id": "MATH-326",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-326"
+    },
+    {
+      "project": "Math",
+      "bug_id": 78,
+      "revision_id_buggy": "335572b99ea84b7b0665e6a818cba41e34f97203",
+      "revision_id_fixed": "f7c0b403d2585912e40b471cf83ac1d72cdd459b",
+      "report_id": "MATH-322",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-322"
+    },
+    {
+      "project": "Math",
+      "bug_id": 79,
+      "revision_id_buggy": "9e6576e7cd4ad17185c5102fd3c6f9f9a6941ed4",
+      "revision_id_fixed": "ef9b639afc3dd8d1c35eab23cc9cb6b3a6a2c858",
+      "report_id": "MATH-305",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-305"
+    },
+    {
+      "project": "Math",
+      "bug_id": 80,
+      "revision_id_buggy": "c78a0e3b003ac36d57a3c895fc8240ef66546a56",
+      "revision_id_fixed": "83f18d5299fbadf91ec792c95ee96bcd916ca9af",
+      "report_id": "MATH-318",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-318"
+    },
+    {
+      "project": "Math",
+      "bug_id": 81,
+      "revision_id_buggy": "0596e3145c1a8a9c42185fe688c42b0830b64516",
+      "revision_id_fixed": "c78a0e3b003ac36d57a3c895fc8240ef66546a56",
+      "report_id": "MATH-308",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-308"
+    },
+    {
+      "project": "Math",
+      "bug_id": 82,
+      "revision_id_buggy": "dbdff0758b40601238e88b2cffbf7ceb58ed8977",
+      "revision_id_fixed": "38983e820763c882e778c7d5c68b673fb45a210e",
+      "report_id": "MATH-288",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-288"
+    },
+    {
+      "project": "Math",
+      "bug_id": 83,
+      "revision_id_buggy": "3f9613be384701c1ae4f249a7f65470824d0c451",
+      "revision_id_fixed": "dbdff0758b40601238e88b2cffbf7ceb58ed8977",
+      "report_id": "MATH-286",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-286"
+    },
+    {
+      "project": "Math",
+      "bug_id": 84,
+      "revision_id_buggy": "9cb0ca6b0fa639d30d9070f422de5a59c61eb86c",
+      "revision_id_fixed": "8fe6a83eb60b7b16cac065b68e60c637d64d5932",
+      "report_id": "MATH-283",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-283"
+    },
+    {
+      "project": "Math",
+      "bug_id": 85,
+      "revision_id_buggy": "26281773d85fa96594c16aee56e36805f3254064",
+      "revision_id_fixed": "b9d8c68e2f5f7f3a13773140a7ee4bf62972f17c",
+      "report_id": "MATH-280",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-280"
+    },
+    {
+      "project": "Math",
+      "bug_id": 86,
+      "revision_id_buggy": "59434c2dce49e0104b4c7d51b7502e4eae7d2773",
+      "revision_id_fixed": "6b547ba222e6d70b0351cfd354e1d3497da9e24f",
+      "report_id": "MATH-274",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-274"
+    },
+    {
+      "project": "Math",
+      "bug_id": 87,
+      "revision_id_buggy": "10cdc1066f9ae92219382bee25aeeac724298bc9",
+      "revision_id_fixed": "59434c2dce49e0104b4c7d51b7502e4eae7d2773",
+      "report_id": "MATH-273",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-273"
+    },
+    {
+      "project": "Math",
+      "bug_id": 88,
+      "revision_id_buggy": "ca9d46257a9d4026d790adec555096d453e3f629",
+      "revision_id_fixed": "ed813abf79e11a2c7ab7f2368acf8f3174db80e5",
+      "report_id": "MATH-272",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-272"
+    },
+    {
+      "project": "Math",
+      "bug_id": 89,
+      "revision_id_buggy": "aa13ac4d77bed5c1c8b8394ea92c48aeb75277d0",
+      "revision_id_fixed": "392e2c455c04985e9e55257ad04951307ffddb38",
+      "report_id": "MATH-259",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-259"
+    },
+    {
+      "project": "Math",
+      "bug_id": 90,
+      "revision_id_buggy": "04d470232ee8de204fad5d0339c32d646be3a5c5",
+      "revision_id_fixed": "aa13ac4d77bed5c1c8b8394ea92c48aeb75277d0",
+      "report_id": "MATH-259",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-259"
+    },
+    {
+      "project": "Math",
+      "bug_id": 91,
+      "revision_id_buggy": "312b1ca42eb094de32a1a5cc961c9cb7e11d015e",
+      "revision_id_fixed": "99b46033f5ac900f7771305f6f0b0fe8c259e318",
+      "report_id": "MATH-252",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-252"
+    },
+    {
+      "project": "Math",
+      "bug_id": 92,
+      "revision_id_buggy": "e8cfb4889e0bc0f9062d45068448a5e468f8203c",
+      "revision_id_fixed": "944446a1a8a3004ddd81298e0e922e4d47b99997",
+      "report_id": "MATH-241",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-241"
+    },
+    {
+      "project": "Math",
+      "bug_id": 93,
+      "revision_id_buggy": "89db6968bc088e8ad3b74dda22ef08acdbf172b0",
+      "revision_id_fixed": "e4886c0a39944ba9fb7a2175cb2d1026747910e1",
+      "report_id": "MATH-240",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-240"
+    },
+    {
+      "project": "Math",
+      "bug_id": 94,
+      "revision_id_buggy": "4564adbf19ebc6da19befcc7dbef310a00b4de13",
+      "revision_id_fixed": "dabf3a5beb9ab697d570154b9961078a8586c787",
+      "report_id": "MATH-238",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-238"
+    },
+    {
+      "project": "Math",
+      "bug_id": 95,
+      "revision_id_buggy": "e1e21f2f6895333304f6efe8272549d32ede20be",
+      "revision_id_fixed": "dbd8ffb54f72f45acc644f1f16709dd549d0cfc9",
+      "report_id": "MATH-227",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-227"
+    },
+    {
+      "project": "Math",
+      "bug_id": 96,
+      "revision_id_buggy": "a48a97b37fa591427f95e158beb33031daf06196",
+      "revision_id_fixed": "94cf29c4e3b6a7f37ad9d85ba572409691ed7f23",
+      "report_id": "MATH-221",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-221"
+    },
+    {
+      "project": "Math",
+      "bug_id": 97,
+      "revision_id_buggy": "0010754c0b2eb5a5dc490acdf4f4948330363e23",
+      "revision_id_fixed": "f11d7217fd977897eb3ef6c443770795f947599c",
+      "report_id": "MATH-204",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-204"
+    },
+    {
+      "project": "Math",
+      "bug_id": 98,
+      "revision_id_buggy": "87e066ad31da8a3f92754e60cbd7b02a435d6188",
+      "revision_id_fixed": "6f4e48d42aa880e7ba49ff651aa701313e1aec31",
+      "report_id": "MATH-209",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-209"
+    },
+    {
+      "project": "Math",
+      "bug_id": 99,
+      "revision_id_buggy": "39a80bf2cda13f28b3430733e645b7fd13bb92ba",
+      "revision_id_fixed": "8bf548c5e83e067503d10f304d9f855ced1a449c",
+      "report_id": "MATH-243",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-243"
+    },
+    {
+      "project": "Math",
+      "bug_id": 100,
+      "revision_id_buggy": "b736c8bda6122b7f9f69cf0f52d80a23c3910bd8",
+      "revision_id_fixed": "2c443ab8b0efce5485f63eed62213091a188c993",
+      "report_id": "MATH-200",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-200"
+    },
+    {
+      "project": "Math",
+      "bug_id": 101,
+      "revision_id_buggy": "07b329c5fd484d63106bf80c155bbbbbfb3b241e",
+      "revision_id_fixed": "cd5f65c4c7bd17d81ecb3924f444f2078a3ff580",
+      "report_id": "MATH-198",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-198"
+    },
+    {
+      "project": "Math",
+      "bug_id": 102,
+      "revision_id_buggy": "fb4949bd078ab201835dc932eec27557f0b9102a",
+      "revision_id_fixed": "a3dc59a94da24e46c252453f08c4b4b4a91c3ce7",
+      "report_id": "MATH-175",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-175"
+    },
+    {
+      "project": "Math",
+      "bug_id": 103,
+      "revision_id_buggy": "13eb8cca1711cb01e6d95fe86906a9a8be18aee4",
+      "revision_id_fixed": "b8b6c66e1caceb44ce7250c999e63a12659a45e4",
+      "report_id": "MATH-167",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-167"
+    },
+    {
+      "project": "Math",
+      "bug_id": 104,
+      "revision_id_buggy": "5bc120c5dff3cdc44f9168800a9d0a1fa538e44d",
+      "revision_id_fixed": "35414bc4f4ef03ef12e99c027398e5dc84682a9e",
+      "report_id": "MATH-166",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-166"
+    },
+    {
+      "project": "Math",
+      "bug_id": 105,
+      "revision_id_buggy": "00b139a1c49c230bfb7b0f1ec5b8c22d560d3447",
+      "revision_id_fixed": "075008dcd42adcc6924d048a376e611f9219e52b",
+      "report_id": "MATH-85",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-85"
+    },
+    {
+      "project": "Math",
+      "bug_id": 106,
+      "revision_id_buggy": "445d94e08d2e81d972f2ecbf85aaa52304f36e4d",
+      "revision_id_fixed": "9ebfb870a2edb2fbf2741928efc53c2deb352e90",
+      "report_id": "MATH-60",
+      "report_url": "https://issues.apache.org/jira/browse/MATH-60"
+    }
+  ]
+}

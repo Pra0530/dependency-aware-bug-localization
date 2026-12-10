@@ -52,13 +52,31 @@ class BugReport:
         return self._embedding
 
 
-def load_python_files(repo_path: str | Path, max_files: int = 2000) -> dict[str, str]:
-    """Load all .py files in a repository keyed by POSIX relative path."""
+def load_source_files(
+    repo_path: str | Path,
+    extensions: tuple[str, ...] = (".py", ".java"),
+    max_files: int = 2000,
+) -> dict[str, str]:
+    """Load source files matching ``extensions`` in a repository keyed by POSIX relative path."""
     root = Path(repo_path).resolve()
     files: dict[str, str] = {}
-    skip_dirs = {".git", ".venv", "venv", "__pycache__", ".pytest_cache", "node_modules", "build", "dist"}
+    skip_dirs = {
+        ".git",
+        ".venv",
+        "venv",
+        "__pycache__",
+        ".pytest_cache",
+        "node_modules",
+        "build",
+        "dist",
+        "target",
+        "out",
+        ".gradle",
+    }
 
-    for path in sorted(root.rglob("*.py")):
+    for path in sorted(root.rglob("*")):
+        if not path.is_file() or path.suffix not in extensions:
+            continue
         if any(part in skip_dirs for part in path.relative_to(root).parts):
             continue
         rel = path.relative_to(root).as_posix()
@@ -69,6 +87,50 @@ def load_python_files(repo_path: str | Path, max_files: int = 2000) -> dict[str,
         if len(files) >= max_files:
             break
     return files
+
+
+def load_source_files(
+    repo_path: str | Path,
+    extensions: tuple[str, ...] = (".py", ".java", ".js", ".jsx", ".ts", ".tsx", ".html", ".css"),
+    max_files: int = 2000,
+) -> dict[str, str]:
+    """Load source files matching any of the given extensions keyed by POSIX relative path."""
+    root = Path(repo_path).resolve()
+    files: dict[str, str] = {}
+    skip_dirs = {
+        ".git",
+        ".venv",
+        "venv",
+        "__pycache__",
+        ".pytest_cache",
+        "node_modules",
+        "build",
+        "dist",
+        ".next",
+    }
+    norm_exts = {ext.lower() if ext.startswith(".") else f".{ext.lower()}" for ext in extensions}
+
+    for path in sorted(root.rglob("*")):
+        if not path.is_file():
+            continue
+        rel_parts = path.relative_to(root).parts
+        if any(part in skip_dirs for part in rel_parts):
+            continue
+        if path.suffix.lower() not in norm_exts:
+            continue
+        rel = path.relative_to(root).as_posix()
+        try:
+            files[rel] = path.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        if len(files) >= max_files:
+            break
+    return files
+
+
+def load_python_files(repo_path: str | Path, max_files: int = 2000) -> dict[str, str]:
+    """Load all .py files in a repository keyed by POSIX relative path."""
+    return load_source_files(repo_path, extensions=(".py",), max_files=max_files)
 
 
 def extract_git_history_risk(

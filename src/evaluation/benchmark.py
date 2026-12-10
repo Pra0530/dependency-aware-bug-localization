@@ -1,20 +1,28 @@
-"""Benchmarking suite comparing IRBaseline, GraphOnly, Zero-Shot HybridAI, and Fine-Tuned HybridAI."""
+"""Benchmarking suite comparing IRBaseline, GraphOnly, Zero-Shot, Fine-Tuned, and No-Hist HybridAI."""
 
 from __future__ import annotations
 
 import argparse
 import json
 import subprocess
+import time
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
 from src.encoders.semantic_encoder import FINETUNED_DIR, TransformerSemanticEncoder
-from src.evaluation.metrics import average_precision, fault_coverage, reciprocal_rank, top_k_hit
+from src.evaluation.metrics import (
+    average_precision,
+    fault_coverage,
+    reciprocal_rank,
+    top_k_hit,
+    wilcoxon_signed_rank_test,
+)
 from src.graph.dependency_graph import DependencyGraph
 from src.ingestion.repo_loader import BugReport, extract_git_history_risk, load_python_files
 from src.ranker.hybrid_localizer import GraphOnly, HybridAI, IRBaseline
+from src.ranker.ml_ranker import MLOnlyRanker
 from src.test_recommender.recommender import TestRecommender
 
 
@@ -38,8 +46,60 @@ def ensure_repo_cloned(repo_slug: str, repos_dir: Path = REPOS_DIR) -> Path:
     return local_dir
 
 
+def _get_head_commit(repo_dir: Path) -> str:
+    """Return the current HEAD commit SHA of a local repository."""
+    res = subprocess.run(
+        ["git", "-C", str(repo_dir), "rev-parse", "HEAD"],
+        capture_output=True,
+        text=True,
+    )
+    return res.stdout.strip() or "HEAD"
+
+
+def checkout_base_commit(repo_dir: Path, base_commit: str | None, fallback_ref: str = "HEAD") -> str:
+    """Checkout ``base_commit`` (fetching if needed), falling back to ``fallback_ref`` if unavailable."""
+    if not base_commit:
+        subprocess.run(
+            ["git", "-C", str(repo_dir), "checkout", "--force", fallback_ref],
+            capture_output=True,
+            text=True,
+        )
+        return fallback_ref
+
+    chk = subprocess.run(
+        ["git", "-C", str(repo_dir), "cat-file", "-e", f"{base_commit}^{{commit}}"],
+        capture_output=True,
+        text=True,
+    )
+    if chk.returncode != 0:
+        try:
+            subprocess.run(
+                ["git", "-C", str(repo_dir), "fetch", "--depth", "1", "origin", base_commit],
+                capture_output=True,
+                text=True,
+                timeout=20,
+            )
+        except (subprocess.TimeoutExpired, OSError):
+            pass
+
+    co = subprocess.run(
+        ["git", "-C", str(repo_dir), "checkout", "--force", base_commit],
+        capture_output=True,
+        text=True,
+    )
+    if co.returncode == 0:
+        return base_commit
+
+    subprocess.run(
+        ["git", "-C", str(repo_dir), "checkout", "--force", fallback_ref],
+        capture_output=True,
+        text=True,
+    )
+    return fallback_ref
+
+
 def evaluate_strategies(records: list[dict[str, Any]], max_per_repo: int = 10) -> dict[str, Any]:
-    """Run all 4 strategies on real repositories and aggregate Top-K, MRR, MAP, and Test Reduction."""
+    """Run all 5 strategies on real repositories and aggregate Top-K, MRR, MAP, and Test Reduction."""
     base_dir = Path("models/base_minilm")
     zero_shot_enc = TransformerSemanticEncoder(
         model_name_or_path=str(base_dir) if (base_dir / "config.json").exists() else None
@@ -52,15 +112,19 @@ def evaluate_strategies(records: list[dict[str, Any]], max_per_repo: int = 10) -
 
     strategies = {
         "IR / Keyword Only": IRBaseline(),
+        "ML Only (Random Forest)": MLOnlyRanker(),
         "Graph / ML Only": GraphOnly(),
         "Hybrid AI (Zero-Shot)": HybridAI(encoder=zero_shot_enc),
         "Hybrid AI (Fine-Tuned)": HybridAI(encoder=finetuned_enc),
+        "Hybrid AI (Sem+Graph, No Hist)": HybridAI(encoder=finetuned_enc, gamma_hist=0.0),
     }
 
-    # Cache repo AST/dependency graph/git history per repo
-    repo_cache: dict[str, tuple[dict[str, str], DependencyGraph, dict[str, float]]] = {}
+    # Cache repo AST/dependency graph/git history per (repo, resolved_commit)
+    repo_dirs: dict[str, Path] = {}
+    repo_default_heads: dict[str, str] = {}
+    repo_cache: dict[tuple[str, str], tuple[dict[str, str], DependencyGraph, dict[str, float]]] = {}
     metrics_acc: dict[str, dict[str, list[float]]] = {
-        name: {"top1": [], "top5": [], "top10": [], "mrr": [], "map": [], "test_red": [], "fault_cov": []}
+        name: {"top1": [], "top5": [], "top10": [], "mrr": [], "map": [], "test_red": [], "fault_cov": [], "ms": []}
         for name in strategies
     }
 
@@ -74,15 +138,28 @@ def evaluate_strategies(records: list[dict[str, Any]], max_per_repo: int = 10) -
         if per_repo_counts.get(repo, 0) >= max_per_repo:
             continue
 
-        if repo not in repo_cache:
+        if repo not in repo_dirs:
             local_dir = ensure_repo_cloned(repo)
+            repo_dirs[repo] = local_dir
+            repo_default_heads[repo] = _get_head_commit(local_dir)
+
+        local_dir = repo_dirs[repo]
+        resolved_commit = checkout_base_commit(
+            local_dir,
+            rec.get("base_commit"),
+            fallback_ref=repo_default_heads[repo],
+        )
+        cache_key = (repo, resolved_commit)
+        if cache_key not in repo_cache:
             files = load_python_files(local_dir)
             dg = DependencyGraph()
             dg.build_from_ast(files)
             hist = extract_git_history_risk(local_dir, list(files.keys()), max_commits=100)
-            repo_cache[repo] = (files, dg, hist)
+            if len(repo_cache) >= 16:
+                repo_cache.pop(next(iter(repo_cache)))
+            repo_cache[cache_key] = (files, dg, hist)
 
-        files, dg, hist = repo_cache[repo]
+        files, dg, hist = repo_cache[cache_key]
         # Keep only ground-truth files that exist in the checked-out repo snapshot
         gt_files = [f for f in rec["ground_truth_files"] if f in files]
         if not gt_files:
@@ -96,7 +173,9 @@ def evaluate_strategies(records: list[dict[str, Any]], max_per_repo: int = 10) -
         recommender.discover_tests(files)
 
         for name, localizer in strategies.items():
+            t0 = time.perf_counter()
             ranked = localizer.compute_score(bug, files, dg, hist)
+            elapsed_ms = (time.perf_counter() - t0) * 1000.0
             ranked_paths = [r.file_path for r in ranked]
             tests, red_rate = recommender.prioritize_tests(ranked, dg, top_k_files=5)
             rec_test_paths = [t.test_file for t in tests]
@@ -110,6 +189,7 @@ def evaluate_strategies(records: list[dict[str, Any]], max_per_repo: int = 10) -
             metrics_acc[name]["fault_cov"].append(
                 fault_coverage(rec_test_paths, rec.get("ground_truth_test_files", []))
             )
+            metrics_acc[name]["ms"].append(elapsed_ms)
 
     summary = []
     for name, vals in metrics_acc.items():
@@ -123,10 +203,23 @@ def evaluate_strategies(records: list[dict[str, Any]], max_per_repo: int = 10) -
                 "MAP": round(float(np.mean(vals["map"])), 4) if vals["map"] else 0.0,
                 "Test Reduction (%)": round(float(np.mean(vals["test_red"])) * 100, 2) if vals["test_red"] else 0.0,
                 "Fault Coverage (%)": round(float(np.mean(vals["fault_cov"])) * 100, 2) if vals["fault_cov"] else 0.0,
+                "Avg Time (ms)": round(float(np.mean(vals["ms"])), 1) if vals["ms"] else 0.0,
             }
         )
 
-    return {"evaluated_bugs": evaluated_count, "repos": per_repo_counts, "summary": summary}
+    sig_ft_vs_ir = wilcoxon_signed_rank_test(
+        metrics_acc["Hybrid AI (Fine-Tuned)"]["mrr"],
+        metrics_acc["IR / Keyword Only"]["mrr"],
+    )
+
+    return {
+        "evaluated_bugs": evaluated_count,
+        "repos": per_repo_counts,
+        "summary": summary,
+        "statistical_significance": {
+            "Hybrid AI (Fine-Tuned) vs IR / Keyword Only (MRR)": sig_ft_vs_ir,
+        },
+    }
 
 
 def quick_smoke_benchmark() -> dict[str, Any]:
@@ -183,6 +276,18 @@ def main() -> None:
             f"| {row['Strategy']} | {row['Top-1']} | {row['Top-5']} | {row['Top-10']} | "
             f"{row['MRR']} | {row['MAP']} | {row['Test Reduction (%)']} | {row['Fault Coverage (%)']} |"
         )
+    sig = res.get("statistical_significance", {})
+    if sig:
+        lines.extend(["", "## Statistical Significance (Wilcoxon Signed-Rank Test on Per-Bug MRR)", ""])
+        for label, stats in sig.items():
+            lines.append(
+                f"- **{label}**: `p_value = {stats['p_value']}`, "
+                f"`statistic = {stats['statistic']}`, "
+                f"`mean_diff = {stats['mean_diff']}`, "
+                f"`n_pairs = {stats['n_pairs']}`, "
+                f"`n_nonzero = {stats['n_nonzero']}`, "
+                f"`significant_at_0_05 = {stats['significant_at_0_05']}`"
+            )
     (out_dir / "benchmark_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps(res, indent=2))
 

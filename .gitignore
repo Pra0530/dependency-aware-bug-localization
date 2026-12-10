@@ -4,6 +4,9 @@ __pycache__/
 .pytest_cache/
 models/
 data/repos/
+data/uploads/
+data/bug_localization.db
+*.class
 *.mp4
 !project_walkthrough.mp4
 !practical_demo.mp4

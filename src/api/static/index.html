@@ -174,8 +174,24 @@
     <!-- TAB 1: LIVE LOCALIZER -->
     <section id="tab-live" class="tab-panel active">
       <div class="card">
-        <h2>Analyze Bug Report &amp; Error Trace</h2>
-        <label for="presetSelect">Load Real GitHub Repo or Sample Example</label>
+        <h2>Project Upload / GitHub Connect &amp; Bug Analysis</h2>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label for="zipUpload">Upload Project Archive (.zip)</label>
+            <div style="display:flex; gap:8px;">
+              <input id="zipUpload" type="file" accept=".zip" style="margin-bottom:0;" />
+              <button class="btn-secondary" onclick="uploadZip()">Upload</button>
+            </div>
+          </div>
+          <div>
+            <label for="githubUrl">Or Connect Public GitHub Repository URL</label>
+            <div style="display:flex; gap:8px;">
+              <input id="githubUrl" placeholder="https://github.com/owner/repo" style="margin-bottom:0;" />
+              <button class="btn-secondary" onclick="connectGitHub()">Connect</button>
+            </div>
+          </div>
+        </div>
+        <label for="presetSelect">Or Load Curated Benchmark Example (Python / Java)</label>
         <select id="presetSelect" onchange="applyPreset()"></select>
         <div class="grid-2">
           <div>
@@ -189,9 +205,10 @@
               <div>
                 <label for="strategy">Strategy</label>
                 <select id="strategy">
-                  <option value="hybrid">Hybrid AI (UniXcoder + GNN + Hist)</option>
-                  <option value="ir">IR / Keyword Only</option>
-                  <option value="graph">Graph / ML Only</option>
+                  <option value="hybrid">Hybrid AI (UniXcoder + GNN + RF + SBFL)</option>
+                  <option value="ml">ML Only (Random Forest)</option>
+                  <option value="ir">IR / Keyword Only (TF-IDF)</option>
+                  <option value="graph">Graph / ML Only (PyTorch GNN)</option>
                 </select>
               </div>
               <div>
@@ -200,7 +217,11 @@
               </div>
             </div>
             <label for="stackTrace">Stack Trace / Error Log (optional)</label>
-            <textarea id="stackTrace" rows="3">File "sample_repo/auth_service.py", line 18, in authenticate_request</textarea>
+            <textarea id="stackTrace" rows="2">File "sample_repo/auth_service.py", line 18, in authenticate_request</textarea>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input id="runTestsToggle" type="checkbox" style="width:auto; margin:0;" />
+              Run Live Test Execution &amp; SBFL Ochiai Fusion
+            </label>
           </div>
         </div>
         <div style="display:flex; gap:12px; align-items:center;">
@@ -265,11 +286,22 @@
           <table id="dsTable"><thead><tr><th>Project</th><th>Cleaned Bugs</th></tr></thead><tbody></tbody></table>
         </div>
         <div class="card">
-          <h2>Strategy Comparison: IR vs Graph vs Hybrid AI</h2>
+          <h2>Strategy Comparison: IR vs ML vs Graph vs Hybrid AI</h2>
           <table id="benchTable">
             <thead><tr><th>Strategy</th><th>Top-1 (%)</th><th>Top-5 (%)</th><th>MRR</th><th>Test Red (%)</th><th>Fault Cov (%)</th></tr></thead>
             <tbody></tbody>
           </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>External Java &amp; Multi-Language Datasets (Defects4J / ManySStuBs4J / BugSwarm)</h2>
+          <table id="extDsTable"><thead><tr><th>Dataset</th><th>Status</th><th>Records</th></tr></thead><tbody></tbody></table>
+        </div>
+        <div class="card">
+          <h2>Recent Predictions (SQLite Persistence)</h2>
+          <table id="histTable"><thead><tr><th>Project</th><th>Bug ID</th><th>Top-1 File</th><th>Score</th></tr></thead><tbody></tbody></table>
         </div>
       </div>
     </section>
@@ -324,7 +356,8 @@
         title_desc: document.getElementById('bugDesc').value,
         stack_trace: document.getElementById('stackTrace').value,
         strategy: document.getElementById('strategy').value,
-        top_k: Number(document.getElementById('topK').value) || 5
+        top_k: Number(document.getElementById('topK').value) || 5,
+        run_tests: document.getElementById('runTestsToggle').checked
       };
       const endpoint = payload.strategy === 'hybrid' ? '/recommend' : '/localize';
       const res = await fetch(endpoint, {
@@ -422,8 +455,44 @@
       svg.innerHTML = html;
     }
 
+    async function uploadZip() {
+      const inp = document.getElementById('zipUpload');
+      if (!inp.files.length) return;
+      const fd = new FormData();
+      fd.append('file', inp.files[0]);
+      document.getElementById('statusText').textContent = 'Uploading project zip...';
+      const res = await fetch('/upload-project', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (res.ok) {
+        document.getElementById('repoPath').value = data.repo_path;
+        document.getElementById('statusText').textContent = 'Uploaded! Ready to analyze.';
+      } else {
+        document.getElementById('statusText').textContent = data.detail || 'Upload failed';
+      }
+    }
+
+    async function connectGitHub() {
+      const url = document.getElementById('githubUrl').value.trim();
+      if (!url) return;
+      document.getElementById('statusText').textContent = 'Cloning GitHub repo...';
+      const res = await fetch('/connect-github', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ github_url: url })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        document.getElementById('repoPath').value = data.repo_path;
+        document.getElementById('statusText').textContent = 'Connected! Ready to analyze.';
+      } else {
+        document.getElementById('statusText').textContent = data.detail || 'Clone failed';
+      }
+    }
+
     async function loadBenchmarks() {
-      const [dsRes, bRes] = await Promise.all([fetch('/dataset-summary'), fetch('/benchmark')]);
+      const [dsRes, bRes, extRes, histRes] = await Promise.all([
+        fetch('/dataset-summary'), fetch('/benchmark'), fetch('/external-datasets'), fetch('/history')
+      ]);
       if (dsRes.ok) {
         const ds = await dsRes.json();
         const repos = ds.repos || {};
@@ -445,6 +514,19 @@
             <td>${r['Fault Coverage (%)']}</td>
           </tr>
         `).join('');
+      }
+      if (extRes.ok) {
+        const ext = await extRes.json();
+        const rows = Object.entries(ext).filter(([k]) => ['defects4j', 'manystubs4j', 'bugswarm'].includes(k));
+        document.querySelector('#extDsTable tbody').innerHTML = rows.map(([k, v]) => `
+          <tr><td><b>${k.toUpperCase()}</b></td><td>${v.status || 'checked'}</td><td>${v.record_count ?? v.artifact_count ?? 0}</td></tr>
+        `).join('') || '<tr><td colspan="3">Run download_all_datasets to populate.</td></tr>';
+      }
+      if (histRes.ok) {
+        const hist = await histRes.json();
+        document.querySelector('#histTable tbody').innerHTML = hist.map(h => `
+          <tr><td><code>${h.repo_path}</code></td><td>${h.bug_id}</td><td><code>${h.top_file}</code></td><td><b>${Number(h.confidence).toFixed(4)}</b></td></tr>
+        `).join('') || '<tr><td colspan="4">No runs yet.</td></tr>';
       }
     }
 

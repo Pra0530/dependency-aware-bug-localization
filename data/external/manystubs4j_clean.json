@@ -1,0 +1,30 @@
+{
+  "dataset": "ManySStuBs4J",
+  "status": "unavailable",
+  "source_url": null,
+  "record_count": 0,
+  "checked_urls": [
+    {
+      "url": "https://huggingface.co/api/datasets?search=manystubs4j",
+      "status_code": 200,
+      "hits": 0,
+      "error": ""
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/ma-ha/ManySStuBs4J",
+      "status_code": 401,
+      "error": "HTTP 401"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mast-group/ManySStuBs4J/master/dataset/sstubs.json",
+      "status_code": 404,
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mast-group/ManySStuBs4J/master/dataset/sstubsLarge.json",
+      "status_code": 404,
+      "error": "HTTP 404"
+    }
+  ],
+  "records": []
+}

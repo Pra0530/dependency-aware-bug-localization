@@ -1,0 +1,34 @@
+{
+  "dataset": "BugSwarm",
+  "status": "metadata_only",
+  "source_url": "https://api.github.com/repos/BugSwarm/bugswarm",
+  "artifact_count": 0,
+  "checked_urls": [
+    {
+      "url": "https://raw.githubusercontent.com/BugSwarm/bugswarm/master/bugswarm/common/data/artifacts.json",
+      "status_code": 404,
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://api.bugswarm.org/v1/artifacts?page_size=50",
+      "status_code": 502,
+      "error": "HTTP 502"
+    },
+    {
+      "url": "https://api.github.com/repos/BugSwarm/bugswarm",
+      "status_code": 200,
+      "error": ""
+    }
+  ],
+  "artifacts": [],
+  "repository_metadata": {
+    "full_name": "BugSwarm/bugswarm",
+    "description": null,
+    "html_url": "https://github.com/BugSwarm/bugswarm",
+    "default_branch": "master",
+    "stargazers_count": 38,
+    "forks_count": 17,
+    "language": "Python",
+    "updated_at": "2026-03-05T22:27:26Z"
+  }
+}

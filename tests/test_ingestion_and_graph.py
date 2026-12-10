@@ -3,7 +3,12 @@
 from pathlib import Path
 
 from src.graph.dependency_graph import DependencyGraph
-from src.ingestion.repo_loader import BugReport, extract_git_history_risk, load_python_files
+from src.ingestion.repo_loader import (
+    BugReport,
+    extract_git_history_risk,
+    load_python_files,
+    load_source_files,
+)
 
 
 def test_bug_report_tokenize_and_stack_trace():
@@ -44,3 +49,40 @@ def test_git_history_risk_on_repo():
     files = load_python_files("sample_repo")
     risk = extract_git_history_risk(".", list(files.keys()), max_commits=20)
     assert set(risk.keys()) == set(files.keys())
+
+
+def test_load_java_files_and_dependency_graph():
+    files = load_source_files("sample_java_repo")
+    assert "Calculator.java" in files
+    assert "TaxService.java" in files
+    assert "TaxServiceTest.java" in files
+
+    dg = DependencyGraph()
+    graph = dg.build_from_ast(files)
+    assert graph.number_of_nodes() == 3
+    assert graph.has_edge("TaxService.java", "Calculator.java")
+    assert graph.has_edge("TaxServiceTest.java", "TaxService.java")
+    assert "Calculator.java" in dg.get_neighbors("TaxService.java", direction="out")
+
+    # Java Class.method function-level granularity checks
+    assert "Calculator.java::Calculator.multiply" in dg.functions
+    assert "TaxService.java::TaxService.computeTax" in dg.functions
+    assert "TaxServiceTest.java::TaxServiceTest.testComputeTax" in dg.functions
+    assert dg.function_graph.has_edge(
+        "TaxService.java::TaxService.computeTax",
+        "Calculator.java::Calculator.multiply",
+    )
+    assert dg.function_graph.has_edge(
+        "TaxServiceTest.java::TaxServiceTest.testComputeTax",
+        "TaxService.java::TaxService.computeTax",
+    )
+
+    # Java import_declaration resolution check
+    java_import_files = {
+        "com/example/Helper.java": "package com.example;\npublic class Helper { public int ping() { return 1; } }\n",
+        "com/example/Runner.java": "package com.example;\nimport com.example.Helper;\npublic class Runner { public int run(Helper h) { return h.ping(); } }\n",
+    }
+    dg_imp = DependencyGraph()
+    imp_graph = dg_imp.build_from_ast(java_import_files)
+    assert imp_graph.has_edge("com/example/Runner.java", "com/example/Helper.java")
+    assert "import" in imp_graph["com/example/Runner.java"]["com/example/Helper.java"]["types"]

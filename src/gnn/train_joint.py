@@ -18,10 +18,10 @@ from src.ingestion.repo_loader import BugReport, extract_git_history_risk, load_
 
 
 DATA_PATH = Path("data/swebench_lite_clean.json")
-TRAIN_REPOS = ["pallets/flask"]
+TRAIN_REPOS = ["mwaskom/seaborn"]
 
 
-def train_joint_ranker(epochs: int = 25, lr: float = 1e-2) -> dict:
+def train_joint_ranker(epochs: int = 20, lr: float = 1e-2) -> dict:
     """Train GraphPropagationNet + fusion logits jointly with MarginRankingLoss."""
     records = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     train_records = [r for r in records if r["repo"] in TRAIN_REPOS]

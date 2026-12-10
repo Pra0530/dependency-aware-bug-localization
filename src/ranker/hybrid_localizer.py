@@ -12,6 +12,7 @@ from src.encoders.semantic_encoder import TFIDFEncoder, TransformerSemanticEncod
 from src.gnn.graph_ranker import GraphOnlyRanker
 from src.graph.dependency_graph import DependencyGraph
 from src.ingestion.repo_loader import BugReport
+from src.ranker.ml_ranker import MLOnlyRanker
 
 
 @dataclass
@@ -26,6 +27,8 @@ class RankedFile:
     neighbors: list[str]
     display_name: str = ""
     summary: str = ""
+    ml_score: float = 0.0
+    sbfl_score: float = 0.0
 
 
 @dataclass
@@ -168,7 +171,7 @@ class GraphOnly:
 
 
 class HybridAILocalizer:
-    """Fuses Semantic Similarity + Dependency Graph Propagation + Historical Risk."""
+    """Fuses Semantic/Lexical Similarity, GNN Dependency Propagation, ML RandomForest, SBFL, and Historical Risk."""
 
     def __init__(
         self,
@@ -176,16 +179,28 @@ class HybridAILocalizer:
         beta_dep: float | None = None,
         gamma_hist: float | None = None,
         encoder: TransformerSemanticEncoder | None = None,
+        delta_ml: float | None = None,
+        epsilon_sbfl: float | None = None,
+        ml_ranker: MLOnlyRanker | None = None,
     ) -> None:
         self.encoder = encoder or TransformerSemanticEncoder()
         self.lexical_encoder = TFIDFEncoder()
         self.graph_ranker = GraphOnlyRanker()
+        self.ml_ranker = ml_ranker or MLOnlyRanker(encoder=self.encoder)
         if alpha_sem is None and beta_dep is None and gamma_hist is None and self.graph_ranker.learned_fusion:
-            self.alpha_sem, self.beta_dep, self.gamma_hist = self.graph_ranker.learned_fusion
+            base_sem, base_dep, base_hist = self.graph_ranker.learned_fusion
+            ml_w = 0.14 if delta_ml is None else delta_ml
+            scale = max(0.0, 1.0 - ml_w)
+            self.alpha_sem = base_sem * scale
+            self.beta_dep = base_dep * scale
+            self.gamma_hist = base_hist * scale
+            self.delta_ml = ml_w
         else:
-            self.alpha_sem = 0.68 if alpha_sem is None else alpha_sem
-            self.beta_dep = 0.22 if beta_dep is None else beta_dep
-            self.gamma_hist = 0.10 if gamma_hist is None else gamma_hist
+            self.alpha_sem = 0.58 if alpha_sem is None else alpha_sem
+            self.beta_dep = 0.20 if beta_dep is None else beta_dep
+            self.gamma_hist = 0.08 if gamma_hist is None else gamma_hist
+            self.delta_ml = 0.14 if delta_ml is None else delta_ml
+        self.epsilon_sbfl = 0.20 if epsilon_sbfl is None else epsilon_sbfl
 
     @staticmethod
     def _summarize_code_for_semantic(file_path: str, source: str) -> str:
@@ -209,6 +224,7 @@ class HybridAILocalizer:
         files: dict[str, str],
         dep_graph: DependencyGraph,
         historical_risk: dict[str, float] | None = None,
+        sbfl_scores: dict[str, float] | None = None,
     ) -> list[RankedFile]:
         """Compute Hybrid AI Bug Score for every non-test module."""
         all_paths = sorted(files.keys())
@@ -230,6 +246,8 @@ class HybridAILocalizer:
         else:
             lex_norm = lex_arr
 
+        dense_map = {fp: float(dense_norm[i]) for i, fp in enumerate(all_paths)}
+        lex_map = {fp: float(lex_norm[i]) for i, fp in enumerate(all_paths)}
         sem_map = {
             fp: float(0.60 * dense_norm[i] + 0.40 * lex_norm[i])
             for i, fp in enumerate(all_paths)
@@ -243,13 +261,34 @@ class HybridAILocalizer:
 
         dep_map = self.graph_ranker.propagate(dep_graph.graph, all_paths, seed_scores=sem_map)
         hist_map = historical_risk or {}
+        sbfl_map = sbfl_scores or {}
+        ml_map = self.ml_ranker.predict_file_probabilities(
+            files=files,
+            dep_graph=dep_graph,
+            sem_scores=dense_map,
+            lex_scores=lex_map,
+            historical_risk=hist_map,
+            sbfl_scores=sbfl_map,
+        )
+        has_sbfl = bool(sbfl_map)
 
         ranked: list[RankedFile] = []
         for fp in source_paths:
             s_sem = sem_map.get(fp, 0.0)
             s_dep = dep_map.get(fp, 0.0)
+            s_ml = ml_map.get(fp, 0.0)
             s_hist = float(hist_map.get(fp, 0.0))
-            total = self.alpha_sem * s_sem + self.beta_dep * s_dep + self.gamma_hist * s_hist
+            s_sbfl = float(sbfl_map.get(fp, 0.0))
+            base_total = (
+                self.alpha_sem * s_sem
+                + self.beta_dep * s_dep
+                + self.delta_ml * s_ml
+                + self.gamma_hist * s_hist
+            )
+            if has_sbfl:
+                total = (1.0 - self.epsilon_sbfl) * base_total + self.epsilon_sbfl * s_sbfl
+            else:
+                total = base_total
             d_name, d_sum = _humanize_file_label(fp, files.get(fp, ""))
             ranked.append(
                 RankedFile(
@@ -261,6 +300,8 @@ class HybridAILocalizer:
                     neighbors=dep_graph.get_neighbors(fp),
                     display_name=d_name,
                     summary=d_sum,
+                    ml_score=round(s_ml, 6),
+                    sbfl_score=round(s_sbfl, 6),
                 )
             )
         ranked.sort(key=lambda r: r.total_score, reverse=True)
@@ -273,9 +314,12 @@ class HybridAILocalizer:
         dep_graph: DependencyGraph,
         historical_risk: dict[str, float] | None = None,
         top_k: int = 10,
+        sbfl_scores: dict[str, float] | None = None,
     ) -> list[RankedFile]:
         """Return the top-K suspect files ranked by Hybrid AI Bug Score."""
-        return self.score_modules(bug_report, files, dep_graph, historical_risk)[:top_k]
+        return self.score_modules(
+            bug_report, files, dep_graph, historical_risk, sbfl_scores=sbfl_scores
+        )[:top_k]
 
     def rank_functions(
         self,
@@ -340,5 +384,8 @@ class HybridAI(HybridAILocalizer):
         files: dict[str, str],
         dep_graph: DependencyGraph,
         historical_risk: dict[str, float] | None = None,
+        sbfl_scores: dict[str, float] | None = None,
     ) -> list[RankedFile]:
-        return self.score_modules(bug_report, files, dep_graph, historical_risk)
+        return self.score_modules(
+            bug_report, files, dep_graph, historical_risk, sbfl_scores=sbfl_scores
+        )
