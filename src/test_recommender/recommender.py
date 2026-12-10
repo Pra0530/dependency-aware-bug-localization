@@ -23,6 +23,8 @@ class RecommendedTest:
 class TestRecommender:
     """Traces dependency-impacted testcases and prioritizes them for CI."""
 
+    __test__ = False
+
     def __init__(self, test_suite: list[str] | None = None) -> None:
         self.test_suite: list[str] = test_suite or []
         self.impact_map: dict[str, list[str]] = {}
@@ -78,15 +80,17 @@ class TestRecommender:
         ranked_files: list[RankedFile],
         dep_graph: DependencyGraph,
         top_k_files: int = 5,
-        max_hops: int = 3,
+        max_hops: int = 1,
     ) -> tuple[list[RecommendedTest], float]:
-        """Prioritize impacted testcases and compute CI Test Reduction Rate."""
+        """Prioritize impacted testcases (1-hop direct, 2-hop fallback) and compute Test Reduction Rate."""
         if not self.test_suite:
             self.test_suite = sorted(fp for fp in dep_graph.nodes if self.is_test_file(fp))
 
         top_suspects = ranked_files[:top_k_files]
         score_lookup = {r.file_path: r.total_score for r in top_suspects}
         impacted = self.trace_impacted([r.file_path for r in top_suspects], dep_graph, max_hops=max_hops)
+        if not impacted and max_hops < 2:
+            impacted = self.trace_impacted([r.file_path for r in top_suspects], dep_graph, max_hops=2)
 
         recommendations: list[RecommendedTest] = []
         for test_fp, (sources, dist) in impacted.items():

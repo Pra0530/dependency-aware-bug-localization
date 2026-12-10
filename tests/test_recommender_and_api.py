@@ -50,6 +50,13 @@ def test_fastapi_endpoints():
     assert "recommended_tests" in body
     assert "test_reduction_rate" in body
 
+    # Path traversal security check
+    bad_resp = client.post(
+        "/localize",
+        json={"repo_path": "../../etc", "title_desc": "test"},
+    )
+    assert bad_resp.status_code == 403
+
 
 def test_pr_bot_generates_comment_and_targets(tmp_path):
     from src.api.pr_bot import run_pr_bot

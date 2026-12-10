@@ -21,6 +21,20 @@ app = FastAPI(
     description="Dependency-aware bug localization and regression test prioritization API.",
 )
 
+WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _resolve_safe_repo_path(repo_path: str) -> Path:
+    """Prevent path traversal by restricting repo_path inside the workspace root."""
+    candidate = (WORKSPACE_ROOT / repo_path).resolve() if not Path(repo_path).is_absolute() else Path(repo_path).resolve()
+    try:
+        candidate.relative_to(WORKSPACE_ROOT)
+    except ValueError as exc:
+        raise HTTPException(status_code=403, detail="Access denied: repo_path must be inside workspace.") from exc
+    if not candidate.exists():
+        raise HTTPException(status_code=404, detail=f"Repository path not found: {repo_path}")
+    return candidate
+
 
 class LocalizeRequest(BaseModel):
     repo_path: str = Field(default="sample_repo")
@@ -41,9 +55,7 @@ def health() -> dict[str, str]:
 
 @app.post("/localize")
 def localize_bug(req: LocalizeRequest) -> dict:
-    repo_dir = Path(req.repo_path)
-    if not repo_dir.exists():
-        raise HTTPException(status_code=404, detail=f"Repository path not found: {req.repo_path}")
+    repo_dir = _resolve_safe_repo_path(req.repo_path)
 
     files = load_python_files(repo_dir)
     if not files:
@@ -71,9 +83,7 @@ def localize_bug(req: LocalizeRequest) -> dict:
 
 @app.post("/recommend")
 def recommend_tests(req: LocalizeRequest) -> dict:
-    repo_dir = Path(req.repo_path)
-    if not repo_dir.exists():
-        raise HTTPException(status_code=404, detail=f"Repository path not found: {req.repo_path}")
+    repo_dir = _resolve_safe_repo_path(req.repo_path)
 
     files = load_python_files(repo_dir)
     dg = DependencyGraph()
@@ -101,9 +111,7 @@ def recommend_tests(req: LocalizeRequest) -> dict:
 
 @app.get("/graph")
 def get_dependency_graph(repo_path: str = "sample_repo") -> dict:
-    repo_dir = Path(repo_path)
-    if not repo_dir.exists():
-        raise HTTPException(status_code=404, detail=f"Repository path not found: {repo_path}")
+    repo_dir = _resolve_safe_repo_path(repo_path)
     files = load_python_files(repo_dir)
     dg = DependencyGraph()
     dg.build_from_ast(files)
