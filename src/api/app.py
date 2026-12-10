@@ -68,6 +68,40 @@ def get_dataset_summary() -> dict:
     return json.loads(summary_path.read_text(encoding="utf-8"))
 
 
+@app.get("/presets")
+def get_repo_presets() -> list[dict]:
+    """Return curated real GitHub repo examples + sample_repo for the dashboard."""
+    presets: list[dict] = []
+    data_path = WORKSPACE_ROOT / "data" / "swebench_lite_clean.json"
+    flask_dir = WORKSPACE_ROOT / "data" / "repos" / "pallets__flask"
+    if data_path.exists() and flask_dir.exists():
+        records = json.loads(data_path.read_text(encoding="utf-8"))
+        wanted = {"pallets__flask-4992", "pallets__flask-5063"}
+        for rec in records:
+            if rec["instance_id"] in wanted:
+                presets.append(
+                    {
+                        "id": rec["instance_id"],
+                        "label": f"GitHub: {rec['repo']} ({rec['instance_id']}) — Real Open-Source Bug",
+                        "repo_path": "data/repos/pallets__flask",
+                        "title_desc": rec["problem_statement"][:1200],
+                        "stack_trace": "",
+                        "ground_truth": rec["ground_truth_files"],
+                    }
+                )
+    presets.append(
+        {
+            "id": "sample_repo",
+            "label": "Sample Microservice: Auth & Billing (Local Demo)",
+            "repo_path": "sample_repo",
+            "title_desc": "Bearer token expiration check fails to reject expired tokens when token age equals max_age_seconds.",
+            "stack_trace": 'File "sample_repo/auth_service.py", line 18, in authenticate_request',
+            "ground_truth": ["token_validator.py"],
+        }
+    )
+    return presets
+
+
 @app.get("/video/practical_demo.mp4")
 def get_demo_video() -> FileResponse:
     video_path = WORKSPACE_ROOT / "practical_demo.mp4"

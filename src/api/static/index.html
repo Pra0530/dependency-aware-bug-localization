@@ -175,6 +175,8 @@
     <section id="tab-live" class="tab-panel active">
       <div class="card">
         <h2>Analyze Bug Report &amp; Error Trace</h2>
+        <label for="presetSelect">Load Real GitHub Repo or Sample Example</label>
+        <select id="presetSelect" onchange="applyPreset()"></select>
         <div class="grid-2">
           <div>
             <label for="repoPath">Repository Path (inside workspace)</label>
@@ -342,15 +344,23 @@
       const funcs = data.ranked_functions || [];
       const tests = data.recommended_tests || [];
 
-      document.getElementById('kpiTop1').textContent = files[0]?.file_path || 'N/A';
-      document.getElementById('kpiFunc').textContent = funcs[0]?.entity_id || 'N/A';
+      document.getElementById('kpiTop1').innerHTML = files[0]
+        ? `${files[0].display_name || files[0].file_path}<div style="font-size:0.78rem;font-weight:500;color:var(--muted);margin-top:2px;"><code>${files[0].file_path}</code></div>`
+        : 'N/A';
+      document.getElementById('kpiFunc').innerHTML = funcs[0]
+        ? `${funcs[0].display_name || funcs[0].entity_id}<div style="font-size:0.78rem;font-weight:500;color:var(--muted);margin-top:2px;"><code>${funcs[0].entity_id}</code></div>`
+        : 'N/A';
       document.getElementById('kpiTests').textContent = data.total_tests != null ? `${tests.length} / ${data.total_tests}` : 'N/A';
       document.getElementById('kpiRed').textContent = data.test_reduction_rate != null ? `${(data.test_reduction_rate * 100).toFixed(1)}%` : 'N/A';
 
       document.querySelector('#filesTable tbody').innerHTML = files.map((f, i) => `
         <tr>
           <td><span class="badge ${i === 0 ? 'badge-root' : 'badge-ok'}">${i + 1}</span></td>
-          <td><code>${f.file_path}</code></td>
+          <td>
+            <b>${f.display_name || f.file_path}</b><br/>
+            <code style="font-size:0.78rem;color:var(--muted);">${f.file_path}</code>
+            <div style="font-size:0.76rem;color:var(--muted);margin-top:2px;">${f.summary || ''}</div>
+          </td>
           <td><b>${f.total_score.toFixed(4)}</b></td>
           <td style="min-width:130px;">
             <div class="bar-track">
@@ -363,7 +373,11 @@
       `).join('');
 
       document.querySelector('#funcsTable tbody').innerHTML = funcs.slice(0, 5).map(fn => `
-        <tr><td><code>${fn.entity_id}</code></td><td>L${fn.start_line}-L${fn.end_line}</td><td><b>${fn.total_score.toFixed(4)}</b></td></tr>
+        <tr>
+          <td><b>${fn.display_name || fn.qualname}</b><br/><code style="font-size:0.76rem;color:var(--muted);">${fn.entity_id}</code></td>
+          <td>L${fn.start_line}-L${fn.end_line}</td>
+          <td><b>${fn.total_score.toFixed(4)}</b></td>
+        </tr>
       `).join('') || '<tr><td colspan="3">Switch to Hybrid AI for function hotspots.</td></tr>';
 
       document.querySelector('#testsTable tbody').innerHTML = tests.map(t => `
@@ -434,8 +448,32 @@
       }
     }
 
+    let presets = [];
+    async function loadPresets() {
+      const res = await fetch('/presets');
+      if (!res.ok) return;
+      presets = await res.json();
+      const sel = document.getElementById('presetSelect');
+      sel.innerHTML = presets.map((p, i) => `<option value="${i}">${p.label}</option>`).join('');
+      if (presets.length) applyPreset(false);
+    }
+
+    function applyPreset(autoRun = true) {
+      const idx = Number(document.getElementById('presetSelect').value) || 0;
+      const p = presets[idx];
+      if (!p) return;
+      document.getElementById('repoPath').value = p.repo_path;
+      document.getElementById('bugDesc').value = p.title_desc;
+      document.getElementById('stackTrace').value = p.stack_trace || '';
+      if (autoRun) runAnalyze();
+    }
+
     // Auto-run once on load so dashboard is immediately populated
-    window.addEventListener('DOMContentLoaded', () => { runAnalyze(); loadBenchmarks(); });
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadPresets();
+      await runAnalyze();
+      loadBenchmarks();
+    });
   </script>
 </body>
 </html>

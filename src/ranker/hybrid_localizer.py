@@ -24,6 +24,8 @@ class RankedFile:
     dependency_score: float
     historical_score: float
     neighbors: list[str]
+    display_name: str = ""
+    summary: str = ""
 
 
 @dataclass
@@ -38,6 +40,45 @@ class RankedFunction:
     total_score: float
     semantic_score: float
     dependency_score: float
+    display_name: str = ""
+    summary: str = ""
+
+
+def _humanize_file_label(file_path: str, source: str = "") -> tuple[str, str]:
+    """Generate a plain-English module name and 1-line summary from path and AST docstring."""
+    stem = file_path.rsplit("/", 1)[-1].removesuffix(".py")
+    if stem == "__init__":
+        parent = file_path.rsplit("/", 2)[-2] if "/" in file_path else "Package"
+        stem = f"{parent}_package"
+    title = stem.replace("_", " ").strip().title()
+    summary = ""
+    if source:
+        try:
+            mod = ast.parse(source)
+            doc = ast.get_docstring(mod) or ""
+            if doc:
+                summary = doc.strip().splitlines()[0].strip()[:120]
+        except SyntaxError:
+            pass
+    if not summary:
+        summary = f"Python module handling {title.lower()} logic"
+    return title, summary
+
+
+def _humanize_function_label(file_path: str, qualname: str, source_code: str = "") -> tuple[str, str]:
+    """Generate a plain-English function name and 1-line summary."""
+    file_title, _ = _humanize_file_label(file_path)
+    fn_part = qualname.split(".")[-1].replace("_", " ").strip().title()
+    cls_part = qualname.split(".")[0] if "." in qualname else ""
+    display = f"{fn_part} ({cls_part} in {file_title})" if cls_part else f"{fn_part} (in {file_title})"
+    summary = ""
+    if source_code:
+        for ln in source_code.splitlines()[1:6]:
+            stripped = ln.strip().strip('"\'')
+            if stripped and not stripped.startswith(("def ", "async ", "@", "#")):
+                summary = stripped[:120]
+                break
+    return display, summary
 
 
 class LocalizationStrategy(Protocol):
@@ -209,6 +250,7 @@ class HybridAILocalizer:
             s_dep = dep_map.get(fp, 0.0)
             s_hist = float(hist_map.get(fp, 0.0))
             total = self.alpha_sem * s_sem + self.beta_dep * s_dep + self.gamma_hist * s_hist
+            d_name, d_sum = _humanize_file_label(fp, files.get(fp, ""))
             ranked.append(
                 RankedFile(
                     file_path=fp,
@@ -217,6 +259,8 @@ class HybridAILocalizer:
                     dependency_score=round(s_dep, 6),
                     historical_score=round(s_hist, 6),
                     neighbors=dep_graph.get_neighbors(fp),
+                    display_name=d_name,
+                    summary=d_sum,
                 )
             )
         ranked.sort(key=lambda r: r.total_score, reverse=True)
@@ -268,6 +312,7 @@ class HybridAILocalizer:
             s_sem = sem_map.get(ent.entity_id, 0.0)
             s_dep = dep_map.get(ent.entity_id, 0.0)
             total = 0.72 * s_sem + 0.28 * s_dep
+            f_name, f_sum = _humanize_function_label(ent.file_path, ent.qualname, ent.source_code)
             ranked.append(
                 RankedFunction(
                     entity_id=ent.entity_id,
@@ -278,6 +323,8 @@ class HybridAILocalizer:
                     total_score=round(float(total), 6),
                     semantic_score=round(s_sem, 6),
                     dependency_score=round(s_dep, 6),
+                    display_name=f_name,
+                    summary=f_sum,
                 )
             )
         ranked.sort(key=lambda r: r.total_score, reverse=True)

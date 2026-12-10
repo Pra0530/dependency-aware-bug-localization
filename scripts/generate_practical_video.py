@@ -14,7 +14,7 @@ W, H = 1280, 720
 VOICE = "Samantha"
 
 SCREENSHOTS = {
-    "tab1": Path("/Users/praphulragampeta/.gemini/antigravity/brain/916e5f83-d7b6-4d13-a8d8-dc436545882d/browser_sandbox/screenshots/step_9_shot_1.png"),
+    "tab1": Path("/Users/praphulragampeta/.gemini/antigravity/brain/916e5f83-d7b6-4d13-a8d8-dc436545882d/browser_sandbox/screenshots/step_29_shot_1.png"),
     "tab2": Path("/Users/praphulragampeta/.gemini/antigravity/brain/916e5f83-d7b6-4d13-a8d8-dc436545882d/browser_sandbox/screenshots/step_11_shot_1.png"),
     "tab3": Path("/Users/praphulragampeta/.gemini/antigravity/brain/916e5f83-d7b6-4d13-a8d8-dc436545882d/browser_sandbox/screenshots/step_13_shot_1.png"),
 }
@@ -144,12 +144,12 @@ def build_practical_video() -> Path:
         {
             "type": "screenshot",
             "shot": SCREENSHOTS["tab1"],
-            "banner_title": "Step 3: Live FastAPI Dashboard — Bug Localizer & Test Recommender",
-            "banner_sub": "http://localhost:8080 | Top-1 Suspect: token_validator.py & Function-Level Hotspots",
+            "banner_title": "Step 3: Live FastAPI Dashboard — Real GitHub Repo (pallets/flask)",
+            "banner_sub": "http://localhost:8080 | Top-1 Suspect: Config (src/flask/config.py) & Plain-English Names",
             "narration": (
-                "Here is our custom FastAPI web dashboard running on localhost. "
-                "The dashboard automatically analyzes the bug report, displays token_validator.py as the top suspect file, "
-                "pinpoints verify_token_signature as the exact function hotspot, and prioritizes the impacted regression tests."
+                "Here is our custom FastAPI web dashboard analyzing a real open-source bug from Flask. "
+                "It immediately identifies Config as the top-one suspect module and Config dot from_file as the exact root-cause function, "
+                "with plain-English descriptions anyone can understand."
             ),
         },
         {
@@ -174,10 +174,25 @@ def build_practical_video() -> Path:
         },
     ]
 
+    # Load Kyutai Pocket TTS once for fast Apple Silicon voice synthesis
+    tts_model = None
+    voice_state = None
+    try:
+        import os
+        import scipy.io.wavfile
+        from pocket_tts import TTSModel
+
+        os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+        tts_model = TTSModel.load_model()
+        voice_state = tts_model.get_state_for_audio_prompt("alba")
+        print("Loaded Kyutai Pocket TTS (alba voice) successfully.")
+    except Exception as exc:
+        print(f"Pocket TTS fallback to macOS say: {exc}")
+
     segments: list[Path] = []
     for idx, sc in enumerate(scenes):
         png_path = TMP_DIR / f"p_scene_{idx}.png"
-        aiff_path = TMP_DIR / f"p_scene_{idx}.aiff"
+        audio_path = TMP_DIR / f"p_scene_{idx}.wav"
         mp4_path = TMP_DIR / f"p_scene_{idx}.mp4"
 
         if sc["type"] == "terminal":
@@ -185,8 +200,14 @@ def build_practical_video() -> Path:
         else:
             render_screenshot_frame(png_path, sc["shot"], sc["banner_title"], sc["banner_sub"])
 
-        subprocess.run(["say", "-v", VOICE, "-o", str(aiff_path), sc["narration"]], check=True)
-        dur = get_audio_duration(aiff_path)
+        if tts_model is not None and voice_state is not None:
+            audio = tts_model.generate_audio(voice_state, sc["narration"])
+            scipy.io.wavfile.write(str(audio_path), tts_model.sample_rate, audio.numpy())
+        else:
+            aiff_tmp = TMP_DIR / f"p_scene_{idx}.aiff"
+            subprocess.run(["say", "-v", VOICE, "-o", str(aiff_tmp), sc["narration"]], check=True)
+            audio_path = aiff_tmp
+        dur = get_audio_duration(audio_path)
 
         subprocess.run(
             [
@@ -197,7 +218,7 @@ def build_practical_video() -> Path:
                 "-i",
                 str(png_path),
                 "-i",
-                str(aiff_path),
+                str(audio_path),
                 "-t",
                 f"{dur:.2f}",
                 "-c:v",

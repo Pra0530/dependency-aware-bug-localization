@@ -12,6 +12,7 @@ dependencies = [
     "networkx>=3.3",
     "numpy>=1.26.0",
     "pandas>=2.2.0",
+    "pocket-tts>=4.0.1",
     "pydantic>=2.9.0",
     "pytest>=8.3.0",
     "python-pptx>=1.0.2",
