@@ -3,9 +3,15 @@
 from __future__ import annotations
 
 import json
+import sys
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
+
+# Ensure project root is on sys.path when launched via `streamlit run src/dashboard/app.py`
+_ROOT_DIR = str(Path(__file__).resolve().parents[2])
+if _ROOT_DIR not in sys.path:
+    sys.path.insert(0, _ROOT_DIR)
 
 import pandas as pd
 import streamlit as st
