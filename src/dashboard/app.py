@@ -9,9 +9,9 @@ from pathlib import Path
 from typing import Any
 
 # Ensure project root is on sys.path when launched via `streamlit run src/dashboard/app.py`
-_ROOT_DIR = str(Path(__file__).resolve().parents[2])
-if _ROOT_DIR not in sys.path:
-    sys.path.insert(0, _ROOT_DIR)
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(_PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PROJECT_ROOT))
 
 import pandas as pd
 import streamlit as st
@@ -95,6 +95,7 @@ def render_streamlit_app() -> None:
                 localizer = HybridAI(alpha_sem=alpha, beta_dep=beta, gamma_hist=gamma)
 
             ranked = localizer.compute_score(bug, files, dg, hist)
+            ranked_fns = localizer.rank_functions(bug, dg, top_k=top_k) if hasattr(localizer, "rank_functions") else []
             recommender = TestRecommender()
             recommender.discover_tests(files)
             tests, reduction = recommender.prioritize_tests(ranked, dg, top_k_files=top_k)
@@ -110,6 +111,10 @@ def render_streamlit_app() -> None:
         st.subheader("Ranked Suspect Files")
         df_files = pd.DataFrame([asdict(r) for r in ranked[:top_k]])
         st.dataframe(df_files, use_container_width=True)
+
+        if ranked_fns:
+            st.subheader("Function-Level Hotspots")
+            st.dataframe(pd.DataFrame([asdict(f) for f in ranked_fns]), use_container_width=True)
 
         if not df_files.empty:
             st.bar_chart(
