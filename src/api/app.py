@@ -1,0 +1,120 @@
+"""FastAPI REST API for bug localization, dependency graph inspection, and test recommendation."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Literal
+
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
+
+from src.graph.dependency_graph import DependencyGraph
+from src.ingestion.repo_loader import BugReport, extract_git_history_risk, load_python_files
+from src.ranker.hybrid_localizer import GraphOnly, HybridAI, IRBaseline
+from src.test_recommender.recommender import TestRecommender
+
+
+app = FastAPI(
+    title="Hybrid AI Bug Localization & Testcase Recommender",
+    version="0.1.0",
+    description="Dependency-aware bug localization and regression test prioritization API.",
+)
+
+
+class LocalizeRequest(BaseModel):
+    repo_path: str = Field(default="sample_repo")
+    bug_id: str = Field(default="BUG-001")
+    title_desc: str
+    stack_trace: str = Field(default="")
+    strategy: Literal["hybrid", "ir", "graph"] = Field(default="hybrid")
+    top_k: int = Field(default=10, ge=1, le=50)
+    alpha_sem: float = Field(default=0.55, ge=0.0, le=1.0)
+    beta_dep: float = Field(default=0.30, ge=0.0, le=1.0)
+    gamma_hist: float = Field(default=0.15, ge=0.0, le=1.0)
+
+
+@app.get("/health")
+def health() -> dict[str, str]:
+    return {"status": "ok"}
+
+
+@app.post("/localize")
+def localize_bug(req: LocalizeRequest) -> dict:
+    repo_dir = Path(req.repo_path)
+    if not repo_dir.exists():
+        raise HTTPException(status_code=404, detail=f"Repository path not found: {req.repo_path}")
+
+    files = load_python_files(repo_dir)
+    if not files:
+        raise HTTPException(status_code=400, detail="No Python files found in repository.")
+
+    dg = DependencyGraph()
+    dg.build_from_ast(files)
+    hist = extract_git_history_risk(repo_dir, list(files.keys()))
+    bug = BugReport(bug_id=req.bug_id, title_desc=req.title_desc, stack_trace=req.stack_trace)
+
+    if req.strategy == "ir":
+        localizer = IRBaseline()
+    elif req.strategy == "graph":
+        localizer = GraphOnly()
+    else:
+        localizer = HybridAI(alpha_sem=req.alpha_sem, beta_dep=req.beta_dep, gamma_hist=req.gamma_hist)
+
+    ranked = localizer.compute_score(bug, files, dg, hist)[: req.top_k]
+    return {
+        "bug_id": req.bug_id,
+        "strategy": req.strategy,
+        "ranked_files": [r.__dict__ for r in ranked],
+    }
+
+
+@app.post("/recommend")
+def recommend_tests(req: LocalizeRequest) -> dict:
+    repo_dir = Path(req.repo_path)
+    if not repo_dir.exists():
+        raise HTTPException(status_code=404, detail=f"Repository path not found: {req.repo_path}")
+
+    files = load_python_files(repo_dir)
+    dg = DependencyGraph()
+    dg.build_from_ast(files)
+    hist = extract_git_history_risk(repo_dir, list(files.keys()))
+    bug = BugReport(bug_id=req.bug_id, title_desc=req.title_desc, stack_trace=req.stack_trace)
+
+    localizer = HybridAI(alpha_sem=req.alpha_sem, beta_dep=req.beta_dep, gamma_hist=req.gamma_hist)
+    ranked = localizer.compute_score(bug, files, dg, hist)
+
+    recommender = TestRecommender()
+    recommender.discover_tests(files)
+    tests, reduction_rate = recommender.prioritize_tests(ranked, dg, top_k_files=min(5, req.top_k))
+
+    return {
+        "bug_id": req.bug_id,
+        "ranked_files": [r.__dict__ for r in ranked[: req.top_k]],
+        "recommended_tests": [t.__dict__ for t in tests],
+        "total_tests": len(recommender.test_suite),
+        "test_reduction_rate": reduction_rate,
+    }
+
+
+@app.get("/graph")
+def get_dependency_graph(repo_path: str = "sample_repo") -> dict:
+    repo_dir = Path(repo_path)
+    if not repo_dir.exists():
+        raise HTTPException(status_code=404, detail=f"Repository path not found: {repo_path}")
+    files = load_python_files(repo_dir)
+    dg = DependencyGraph()
+    dg.build_from_ast(files)
+    return {
+        "nodes": dg.nodes,
+        "edges": [e.__dict__ for e in dg.edges],
+        "pagerank": dg.pagerank_scores(),
+    }
+
+
+@app.get("/benchmark")
+def get_benchmark() -> dict:
+    report_path = Path("evaluation/benchmark_results.json")
+    if not report_path.exists():
+        raise HTTPException(status_code=404, detail="Benchmark results not generated yet.")
+    return json.loads(report_path.read_text(encoding="utf-8"))
