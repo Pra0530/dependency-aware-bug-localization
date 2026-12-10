@@ -1,0 +1,19 @@
+{
+  "dataset": "SWE-bench/SWE-bench_Lite",
+  "total_raw": 300,
+  "total_clean_python": 300,
+  "repos": {
+    "django/django": 114,
+    "sympy/sympy": 77,
+    "matplotlib/matplotlib": 23,
+    "scikit-learn/scikit-learn": 23,
+    "pytest-dev/pytest": 17,
+    "sphinx-doc/sphinx": 16,
+    "astropy/astropy": 6,
+    "psf/requests": 6,
+    "pylint-dev/pylint": 6,
+    "pydata/xarray": 5,
+    "mwaskom/seaborn": 4,
+    "pallets/flask": 3
+  }
+}
