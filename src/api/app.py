@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel, Field
 
 from src.graph.dependency_graph import DependencyGraph
@@ -48,9 +49,31 @@ class LocalizeRequest(BaseModel):
     gamma_hist: float = Field(default=0.15, ge=0.0, le=1.0)
 
 
+@app.get("/", response_class=HTMLResponse)
+def dashboard_home() -> HTMLResponse:
+    html_path = Path(__file__).resolve().parent / "static" / "index.html"
+    return HTMLResponse(content=html_path.read_text(encoding="utf-8"))
+
+
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.get("/dataset-summary")
+def get_dataset_summary() -> dict:
+    summary_path = WORKSPACE_ROOT / "data" / "dataset_summary.json"
+    if not summary_path.exists():
+        raise HTTPException(status_code=404, detail="Dataset summary not found.")
+    return json.loads(summary_path.read_text(encoding="utf-8"))
+
+
+@app.get("/video/practical_demo.mp4")
+def get_demo_video() -> FileResponse:
+    video_path = WORKSPACE_ROOT / "practical_demo.mp4"
+    if not video_path.exists():
+        raise HTTPException(status_code=404, detail="Demo video not found.")
+    return FileResponse(path=video_path, media_type="video/mp4")
 
 
 @app.post("/localize")

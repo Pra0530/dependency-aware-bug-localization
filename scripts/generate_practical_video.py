@@ -14,9 +14,9 @@ W, H = 1280, 720
 VOICE = "Samantha"
 
 SCREENSHOTS = {
-    "tab1": Path("/Users/praphulragampeta/.gemini/antigravity/brain/910380ac-7cb8-411c-830d-47d349652227/browser_sandbox/screenshots/step_6_shot_1.png"),
-    "tab2": Path("/Users/praphulragampeta/.gemini/antigravity/brain/910380ac-7cb8-411c-830d-47d349652227/browser_sandbox/screenshots/step_8_shot_1.png"),
-    "tab3": Path("/Users/praphulragampeta/.gemini/antigravity/brain/910380ac-7cb8-411c-830d-47d349652227/browser_sandbox/screenshots/step_10_shot_1.png"),
+    "tab1": Path("/Users/praphulragampeta/.gemini/antigravity/brain/916e5f83-d7b6-4d13-a8d8-dc436545882d/browser_sandbox/screenshots/step_9_shot_1.png"),
+    "tab2": Path("/Users/praphulragampeta/.gemini/antigravity/brain/916e5f83-d7b6-4d13-a8d8-dc436545882d/browser_sandbox/screenshots/step_11_shot_1.png"),
+    "tab3": Path("/Users/praphulragampeta/.gemini/antigravity/brain/916e5f83-d7b6-4d13-a8d8-dc436545882d/browser_sandbox/screenshots/step_13_shot_1.png"),
 }
 
 
@@ -65,14 +65,15 @@ def render_terminal_frame(out_png: Path, title: str, lines: list[str], accent: t
 
 
 def render_screenshot_frame(out_png: Path, screenshot_path: Path, banner_title: str, banner_sub: str) -> None:
-    img = Image.new("RGB", (W, H), (15, 23, 42))
+    img = Image.new("RGB", (W, H), (240, 232, 216))  # #F0E8D8 warm parchment
     draw = ImageDraw.Draw(img)
     f_title = load_font(22, bold=True)
     f_sub = load_font(16, bold=False)
 
-    draw.rectangle([0, 0, W, 62], fill=(30, 41, 59))
-    draw.text((28, 10), banner_title, font=f_title, fill=(248, 250, 252))
-    draw.text((28, 38), banner_sub, font=f_sub, fill=(148, 163, 184))
+    draw.rectangle([0, 0, W, 62], fill=(110, 122, 82))  # #6E7A52 olive sage
+    draw.rectangle([0, 62, W, 66], fill=(116, 65, 61))  # #74413D terracotta accent
+    draw.text((28, 10), banner_title, font=f_title, fill=(250, 246, 238))
+    draw.text((28, 38), banner_sub, font=f_sub, fill=(240, 232, 216))
 
     shot = Image.open(screenshot_path).convert("RGB")
     target_w, target_h = W - 40, H - 82
@@ -143,32 +144,32 @@ def build_practical_video() -> Path:
         {
             "type": "screenshot",
             "shot": SCREENSHOTS["tab1"],
-            "banner_title": "Step 3: Live Streamlit Dashboard — Bug Localizer & Test Recommender",
-            "banner_sub": "http://localhost:8505 | Ranked Suspect Files, Function-Level Hotspots & Prioritized Tests",
+            "banner_title": "Step 3: Live FastAPI Dashboard — Bug Localizer & Test Recommender",
+            "banner_sub": "http://localhost:8080 | Top-1 Suspect: token_validator.py & Function-Level Hotspots",
             "narration": (
-                "Here is the live Streamlit dashboard running on localhost. "
-                "After clicking Analyze, Localize and Recommend, the dashboard displays token_validator.py as the top suspect file, "
-                "the exact function-level hotspots, component score breakdown, and prioritized test cases."
+                "Here is our custom FastAPI web dashboard running on localhost. "
+                "The dashboard automatically analyzes the bug report, displays token_validator.py as the top suspect file, "
+                "pinpoints verify_token_signature as the exact function hotspot, and prioritizes the impacted regression tests."
             ),
         },
         {
             "type": "screenshot",
             "shot": SCREENSHOTS["tab2"],
-            "banner_title": "Step 4: Projects Measured & Benchmark Analytics",
-            "banner_sub": "12 Open-Source Projects | 300 Cleaned SWE-bench Lite Bugs | Baseline vs Hybrid AI",
+            "banner_title": "Step 4: Interactive AST & Tree-sitter Dependency Graph",
+            "banner_sub": "Visualizing Import, Call & Inheritance Links Between Source Modules and Tests",
             "narration": (
-                "In the Projects Measured and Benchmarks tab, you can monitor the full dataset coverage across twelve open-source repositories, "
-                "three hundred cleaned Python bugs, and side-by-side accuracy, Mean Reciprocal Rank, and test reduction charts."
+                "In the Dependency Graph tab, developers can visually inspect the directed import, call, and inheritance links "
+                "between source modules and test suites extracted by AST and Tree-sitter."
             ),
         },
         {
             "type": "screenshot",
             "shot": SCREENSHOTS["tab3"],
-            "banner_title": "Step 5: Terms, Mathematical Formula & Architecture Glossary",
-            "banner_sub": "Transparent Definitions for Top-K, MRR, MAP, Test Reduction & Fault Coverage",
+            "banner_title": "Step 5: Projects Measured & Strategy Benchmarks",
+            "banner_sub": "12 Open-Source Projects | 300 Cleaned SWE-bench Lite Bugs | Baseline vs Hybrid AI",
             "narration": (
-                "Finally, the Terms and Formula Glossary tab clearly defines the Bug Score equation, "
-                "learned fusion weights, and every evaluation metric so any developer or reviewer can verify the results."
+                "Finally, in the Projects Measured and Benchmarks tab, you can review all twelve open-source projects in the dataset, "
+                "three hundred cleaned Python bugs, and the side-by-side comparison of IR, Graph-only, and Hybrid AI strategies."
             ),
         },
     ]

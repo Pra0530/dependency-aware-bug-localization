@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hybrid AI Bug Localization & Testcase Recommender</title>
+  <style>
+    :root {
+      --bg: #F0E8D8;
+      --surface: #FAF6EE;
+      --card: #FFFFFF;
+      --olive: #6E7A52;
+      --olive-dark: #55603E;
+      --terracotta: #74413D;
+      --terracotta-soft: #F3E4E2;
+      --olive-soft: #E9EDE0;
+      --text: #23211E;
+      --muted: #5C574F;
+      --border: #D9CEBA;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--olive);
+      color: #FAF6EE;
+      padding: 18px 32px;
+      border-bottom: 4px solid var(--terracotta);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; }
+    header p { font-size: 0.85rem; opacity: 0.92; }
+    .pill {
+      background: var(--terracotta);
+      color: #FAF6EE;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 14px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: var(--terracotta);
+      border-bottom-color: var(--terracotta);
+    }
+    main { max-width: 1260px; margin: 24px auto; padding: 0 24px 48px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(35, 33, 30, 0.05);
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--olive);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi.accent { border-left-color: var(--terracotta); }
+    .kpi .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+    .kpi .val { font-size: 1.45rem; font-weight: 700; color: var(--text); margin-top: 4px; word-break: break-word; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.83rem; }
+    .btn {
+      background: var(--olive);
+      color: #FAF6EE;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--olive-dark); }
+    .btn-secondary {
+      background: var(--terracotta);
+      color: #FAF6EE;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th {
+      text-align: left;
+      background: var(--olive-soft);
+      color: var(--text);
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--olive);
+    }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-root { background: var(--terracotta-soft); color: var(--terracotta); }
+    .badge-ok { background: var(--olive-soft); color: var(--olive-dark); }
+    .bar-track { background: var(--bg); border-radius: 6px; height: 10px; overflow: hidden; display: flex; }
+    .bar-sem { background: var(--olive); height: 100%; }
+    .bar-dep { background: var(--terracotta); height: 100%; }
+    .bar-hist { background: #B08D57; height: 100%; }
+    h2 { font-size: 1.1rem; color: var(--terracotta); margin-bottom: 12px; }
+    #graph-svg { width: 100%; height: 420px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+    video { width: 100%; max-height: 480px; border-radius: 10px; border: 2px solid var(--olive); background: #000; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Dependency-Aware Intelligent Bug Localization &amp; Testcase Recommender</h1>
+      <p>Hybrid AI = Fine-Tuned UniXcoder Semantics + AST/Tree-sitter PyTorch GNN + GitPython History</p>
+    </div>
+    <span class="pill">FastAPI Hybrid AI Dashboard</span>
+  </header>
+
+  <nav>
+    <button class="tab-btn active" onclick="switchTab('live', this)">Live Bug Localizer</button>
+    <button class="tab-btn" onclick="switchTab('graph', this)">Dependency Graph</button>
+    <button class="tab-btn" onclick="switchTab('projects', this)">Projects Measured &amp; Benchmarks</button>
+    <button class="tab-btn" onclick="switchTab('video', this)">Practical Video &amp; Glossary</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: LIVE LOCALIZER -->
+    <section id="tab-live" class="tab-panel active">
+      <div class="card">
+        <h2>Analyze Bug Report &amp; Error Trace</h2>
+        <div class="grid-2">
+          <div>
+            <label for="repoPath">Repository Path (inside workspace)</label>
+            <input id="repoPath" value="sample_repo" />
+            <label for="bugDesc">Bug Report / Error Description</label>
+            <textarea id="bugDesc" rows="3">Bearer token expiration check fails to reject expired tokens when token age equals max_age_seconds.</textarea>
+          </div>
+          <div>
+            <div class="grid-2" style="gap:10px;">
+              <div>
+                <label for="strategy">Strategy</label>
+                <select id="strategy">
+                  <option value="hybrid">Hybrid AI (UniXcoder + GNN + Hist)</option>
+                  <option value="ir">IR / Keyword Only</option>
+                  <option value="graph">Graph / ML Only</option>
+                </select>
+              </div>
+              <div>
+                <label for="topK">Top-K Suspects</label>
+                <input id="topK" type="number" min="1" max="20" value="5" />
+              </div>
+            </div>
+            <label for="stackTrace">Stack Trace / Error Log (optional)</label>
+            <textarea id="stackTrace" rows="3">File "sample_repo/auth_service.py", line 18, in authenticate_request</textarea>
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:center;">
+          <button class="btn" onclick="runAnalyze()">Analyze, Localize &amp; Recommend</button>
+          <button class="btn-secondary" onclick="exportReport()">Export JSON Report</button>
+          <span id="statusText" style="font-size:0.85rem; color:var(--muted);"></span>
+        </div>
+      </div>
+
+      <div class="grid-4" id="liveKpis">
+        <div class="kpi accent"><div class="label">Top-1 Suspect</div><div class="val" id="kpiTop1">—</div></div>
+        <div class="kpi"><div class="label">Top Function Hotspot</div><div class="val" id="kpiFunc">—</div></div>
+        <div class="kpi"><div class="label">Impacted Tests</div><div class="val" id="kpiTests">—</div></div>
+        <div class="kpi accent"><div class="label">CI Test Reduction</div><div class="val" id="kpiRed">—</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Ranked Suspect Files</h2>
+          <table id="filesTable">
+            <thead><tr><th>#</th><th>File</th><th>Bug Score</th><th>Sem / Dep / Hist</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h2>Function-Level Hotspots &amp; Prioritized Tests</h2>
+          <table id="funcsTable" style="margin-bottom:16px;">
+            <thead><tr><th>Function Entity</th><th>Lines</th><th>Score</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <table id="testsTable">
+            <thead><tr><th>Prioritized Test</th><th>Priority</th><th>Impacted By</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DEPENDENCY GRAPH -->
+    <section id="tab-graph" class="tab-panel">
+      <div class="card">
+        <h2>AST &amp; Tree-sitter Module Dependency Graph</h2>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">
+          Directed edges represent static <b>import</b>, <b>call</b>, and <b>inherit</b> relationships extracted via Python AST &amp; Tree-sitter.
+        </p>
+        <svg id="graph-svg" viewBox="0 0 1100 420"></svg>
+      </div>
+    </section>
+
+    <!-- TAB 3: PROJECTS MEASURED & BENCHMARKS -->
+    <section id="tab-projects" class="tab-panel">
+      <div class="grid-4">
+        <div class="kpi"><div class="label">Projects in Dataset</div><div class="val" id="mDsRepos">—</div></div>
+        <div class="kpi"><div class="label">Cleaned Python Bugs</div><div class="val" id="mDsBugs">—</div></div>
+        <div class="kpi accent"><div class="label">Projects Benchmarked</div><div class="val" id="mEvalRepos">—</div></div>
+        <div class="kpi accent"><div class="label">Held-Out Bugs Evaluated</div><div class="val" id="mEvalBugs">—</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>SWE-bench Lite Dataset Coverage (12 Projects)</h2>
+          <table id="dsTable"><thead><tr><th>Project</th><th>Cleaned Bugs</th></tr></thead><tbody></tbody></table>
+        </div>
+        <div class="card">
+          <h2>Strategy Comparison: IR vs Graph vs Hybrid AI</h2>
+          <table id="benchTable">
+            <thead><tr><th>Strategy</th><th>Top-1 (%)</th><th>Top-5 (%)</th><th>MRR</th><th>Test Red (%)</th><th>Fault Cov (%)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: VIDEO & GLOSSARY -->
+    <section id="tab-video" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Practical Working Demo Video</h2>
+          <p style="font-size:0.85rem; color:var(--muted); margin-bottom:10px;">
+            Step-by-step live execution, error-log diagnosis, 13 pytest cases, and dashboard walkthrough.
+          </p>
+          <video controls preload="metadata" src="/video/practical_demo.mp4"></video>
+        </div>
+        <div class="card">
+          <h2>Bug Score Formula &amp; Terms Glossary</h2>
+          <div style="background:var(--olive-soft); padding:12px 14px; border-radius:8px; margin-bottom:14px; font-family:monospace; font-size:0.88rem;">
+            Bug Score = 0.6526 * Semantic + 0.2841 * Dependency + 0.0632 * Historical
+          </div>
+          <table>
+            <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+            <tbody>
+              <tr><td><b>Top-K Accuracy</b></td><td>% of bugs where the true root-cause file is in the Top-K ranked results.</td></tr>
+              <tr><td><b>MRR / MAP</b></td><td>Mean Reciprocal Rank &amp; Mean Average Precision across evaluated bugs.</td></tr>
+              <tr><td><b>Test Reduction (%)</b></td><td>% of redundant tests safely skipped by dependency-aware selection.</td></tr>
+              <tr><td><b>Fault Coverage (%)</b></td><td>% of ground-truth failing tests included in the prioritized subset.</td></tr>
+              <tr><td><b>UniXcoder + GNN</b></td><td>Hard-negative fine-tuned code encoder + PyTorch GCN propagation.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let lastReport = null;
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+      if (id === 'graph') loadGraph();
+      if (id === 'projects') loadBenchmarks();
+    }
+
+    async function runAnalyze() {
+      const status = document.getElementById('statusText');
+      status.textContent = 'Analyzing AST graph & running Hybrid AI...';
+      const payload = {
+        repo_path: document.getElementById('repoPath').value,
+        title_desc: document.getElementById('bugDesc').value,
+        stack_trace: document.getElementById('stackTrace').value,
+        strategy: document.getElementById('strategy').value,
+        top_k: Number(document.getElementById('topK').value) || 5
+      };
+      const endpoint = payload.strategy === 'hybrid' ? '/recommend' : '/localize';
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        status.textContent = data.detail || 'Error running localization';
+        return;
+      }
+      lastReport = data;
+      status.textContent = 'Completed.';
+
+      const files = data.ranked_files || [];
+      const funcs = data.ranked_functions || [];
+      const tests = data.recommended_tests || [];
+
+      document.getElementById('kpiTop1').textContent = files[0]?.file_path || 'N/A';
+      document.getElementById('kpiFunc').textContent = funcs[0]?.entity_id || 'N/A';
+      document.getElementById('kpiTests').textContent = data.total_tests != null ? `${tests.length} / ${data.total_tests}` : 'N/A';
+      document.getElementById('kpiRed').textContent = data.test_reduction_rate != null ? `${(data.test_reduction_rate * 100).toFixed(1)}%` : 'N/A';
+
+      document.querySelector('#filesTable tbody').innerHTML = files.map((f, i) => `
+        <tr>
+          <td><span class="badge ${i === 0 ? 'badge-root' : 'badge-ok'}">${i + 1}</span></td>
+          <td><code>${f.file_path}</code></td>
+          <td><b>${f.total_score.toFixed(4)}</b></td>
+          <td style="min-width:130px;">
+            <div class="bar-track">
+              <div class="bar-sem" style="width:${Math.round(f.semantic_score * 65)}%"></div>
+              <div class="bar-dep" style="width:${Math.round(f.dependency_score * 28)}%"></div>
+              <div class="bar-hist" style="width:${Math.round(f.historical_score * 7)}%"></div>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      document.querySelector('#funcsTable tbody').innerHTML = funcs.slice(0, 5).map(fn => `
+        <tr><td><code>${fn.entity_id}</code></td><td>L${fn.start_line}-L${fn.end_line}</td><td><b>${fn.total_score.toFixed(4)}</b></td></tr>
+      `).join('') || '<tr><td colspan="3">Switch to Hybrid AI for function hotspots.</td></tr>';
+
+      document.querySelector('#testsTable tbody').innerHTML = tests.map(t => `
+        <tr><td><code>${t.test_file}</code></td><td><b>${t.priority_score.toFixed(4)}</b></td><td>${t.impacted_by.join(', ')}</td></tr>
+      `).join('') || '<tr><td colspan="3">No impacted tests returned.</td></tr>';
+    }
+
+    function exportReport() {
+      if (!lastReport) return;
+      const blob = new Blob([JSON.stringify(lastReport, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'localization_report.json';
+      a.click();
+    }
+
+    async function loadGraph() {
+      const repo = encodeURIComponent(document.getElementById('repoPath').value || 'sample_repo');
+      const res = await fetch(`/graph?repo_path=${repo}`);
+      if (!res.ok) return;
+      const g = await res.json();
+      const svg = document.getElementById('graph-svg');
+      const nodes = g.nodes.slice(0, 14);
+      const pos = {};
+      const cx = 550, cy = 210, rx = 420, ry = 155;
+      nodes.forEach((n, i) => {
+        const angle = (2 * Math.PI * i) / Math.max(nodes.length, 1);
+        pos[n] = { x: cx + rx * Math.cos(angle), y: cy + ry * Math.sin(angle) };
+      });
+      let html = '<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="18" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#74413D"/></marker></defs>';
+      g.edges.forEach(e => {
+        if (pos[e.source] && pos[e.target]) {
+          html += `<line x1="${pos[e.source].x}" y1="${pos[e.source].y}" x2="${pos[e.target].x}" y2="${pos[e.target].y}" stroke="#74413D" stroke-opacity="0.55" stroke-width="1.8" marker-end="url(#arr)"/>`;
+        }
+      });
+      nodes.forEach(n => {
+        const isTest = n.toLowerCase().includes('test');
+        const fill = isTest ? '#74413D' : '#6E7A52';
+        const label = n.split('/').pop();
+        html += `<g><rect x="${pos[n].x - 70}" y="${pos[n].y - 16}" width="140" height="32" rx="8" fill="${fill}"/><text x="${pos[n].x}" y="${pos[n].y + 5}" text-anchor="middle" fill="#FAF6EE" font-size="12" font-family="monospace">${label}</text></g>`;
+      });
+      svg.innerHTML = html;
+    }
+
+    async function loadBenchmarks() {
+      const [dsRes, bRes] = await Promise.all([fetch('/dataset-summary'), fetch('/benchmark')]);
+      if (dsRes.ok) {
+        const ds = await dsRes.json();
+        const repos = ds.repos || {};
+        document.getElementById('mDsRepos').textContent = Object.keys(repos).length;
+        document.getElementById('mDsBugs').textContent = ds.total_clean_python || 0;
+        document.querySelector('#dsTable tbody').innerHTML = Object.entries(repos).map(([k, v]) => `<tr><td><code>${k}</code></td><td><b>${v}</b></td></tr>`).join('');
+      }
+      if (bRes.ok) {
+        const b = await bRes.json();
+        document.getElementById('mEvalRepos').textContent = Object.keys(b.repos || {}).length;
+        document.getElementById('mEvalBugs').textContent = b.evaluated_bugs || 0;
+        document.querySelector('#benchTable tbody').innerHTML = (b.summary || []).map(r => `
+          <tr>
+            <td><b>${r.Strategy}</b></td>
+            <td>${r['Top-1']}</td>
+            <td>${r['Top-5']}</td>
+            <td>${r.MRR}</td>
+            <td>${r['Test Reduction (%)']}</td>
+            <td>${r['Fault Coverage (%)']}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    // Auto-run once on load so dashboard is immediately populated
+    window.addEventListener('DOMContentLoaded', () => { runAnalyze(); loadBenchmarks(); });
+  </script>
+</body>
+</html>
