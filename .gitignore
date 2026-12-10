@@ -5,4 +5,5 @@ __pycache__/
 models/
 data/repos/
 *.mp4
+!project_walkthrough.mp4
 .DS_Store

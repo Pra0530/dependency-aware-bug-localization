@@ -32,3 +32,9 @@ uv run uvicorn src.api.app:app --reload
 # Start Streamlit dashboard
 uv run streamlit run src/dashboard/app.py
 ```
+
+## Project Walkthrough Video & Collaborators
+- **Video Walkthrough**: [project_walkthrough.mp4](project_walkthrough.mp4) (step-by-step narrated 1280x720 walkthrough covering Analyze, Localize, Recommend, CI/CD PR Bot, benchmarks, and real-world uses).
+- **Collaborators**:
+  - Praphul Chandra (`Pra0530` — `praphulragampeta@gmail.com`)
+  - Neha Reddy (`nehareddypeduthala@gmail.com`)
