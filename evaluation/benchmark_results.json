@@ -1,0 +1,49 @@
+{
+  "evaluated_bugs": 13,
+  "repos": {
+    "pallets/flask": 3,
+    "pytest-dev/pytest": 10
+  },
+  "summary": [
+    {
+      "Strategy": "IR / Keyword Only",
+      "Top-1": 7.69,
+      "Top-5": 15.38,
+      "Top-10": 23.08,
+      "MRR": 0.1122,
+      "MAP": 0.1122,
+      "Test Reduction (%)": 20.52,
+      "Fault Coverage (%)": 92.31
+    },
+    {
+      "Strategy": "Graph / ML Only",
+      "Top-1": 0.0,
+      "Top-5": 7.69,
+      "Top-10": 15.38,
+      "MRR": 0.0551,
+      "MAP": 0.0551,
+      "Test Reduction (%)": 20.52,
+      "Fault Coverage (%)": 92.31
+    },
+    {
+      "Strategy": "Hybrid AI (Zero-Shot)",
+      "Top-1": 7.69,
+      "Top-5": 23.08,
+      "Top-10": 23.08,
+      "MRR": 0.141,
+      "MAP": 0.141,
+      "Test Reduction (%)": 20.52,
+      "Fault Coverage (%)": 92.31
+    },
+    {
+      "Strategy": "Hybrid AI (Fine-Tuned)",
+      "Top-1": 7.69,
+      "Top-5": 23.08,
+      "Top-10": 23.08,
+      "MRR": 0.141,
+      "MAP": 0.141,
+      "Test Reduction (%)": 20.52,
+      "Fault Coverage (%)": 92.31
+    }
+  ]
+}

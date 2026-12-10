@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -116,16 +117,33 @@ class HybridAILocalizer:
 
     def __init__(
         self,
-        alpha_sem: float = 0.55,
-        beta_dep: float = 0.30,
-        gamma_hist: float = 0.15,
+        alpha_sem: float = 0.68,
+        beta_dep: float = 0.22,
+        gamma_hist: float = 0.10,
         encoder: TransformerSemanticEncoder | None = None,
     ) -> None:
         self.alpha_sem = alpha_sem
         self.beta_dep = beta_dep
         self.gamma_hist = gamma_hist
         self.encoder = encoder or TransformerSemanticEncoder()
+        self.lexical_encoder = TFIDFEncoder()
         self.graph_ranker = GraphOnlyRanker()
+
+    @staticmethod
+    def _summarize_code_for_semantic(file_path: str, source: str) -> str:
+        """Extract file path, AST class/function definitions, and non-comment code body."""
+        defs: list[str] = []
+        try:
+            tree = ast.parse(source)
+            for node in ast.walk(tree):
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                    defs.append(node.name)
+        except SyntaxError:
+            pass
+        # Skip leading license/comment lines so Transformer sees real code
+        code_lines = [ln for ln in source.splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
+        header = f"FILE: {file_path} | SYMBOLS: {' '.join(defs[:40])}"
+        return f"{header}\n" + "\n".join(code_lines[:120])
 
     def score_modules(
         self,
@@ -140,9 +158,24 @@ class HybridAILocalizer:
         if not source_paths:
             source_paths = all_paths
 
-        docs = [f"{fp}\n{files[fp]}" for fp in all_paths]
-        sem_scores_arr = self.encoder.score_documents(bug_report.full_text(), docs)
-        sem_map = {fp: float(sem_scores_arr[i]) for i, fp in enumerate(all_paths)}
+        sem_docs = [self._summarize_code_for_semantic(fp, files[fp]) for fp in all_paths]
+        full_docs = [f"{fp}\n{files[fp]}" for fp in all_paths]
+        dense_arr = self.encoder.score_documents(bug_report.full_text(), sem_docs)
+        lex_arr = self.lexical_encoder.score_documents(bug_report.full_text(), full_docs)
+        # Normalize dense scores relative to repo distribution so signal contrast is preserved
+        if len(dense_arr) > 1 and float(np.ptp(dense_arr)) > 1e-6:
+            dense_norm = (dense_arr - float(np.min(dense_arr))) / float(np.ptp(dense_arr))
+        else:
+            dense_norm = dense_arr
+        if len(lex_arr) > 1 and float(np.ptp(lex_arr)) > 1e-6:
+            lex_norm = (lex_arr - float(np.min(lex_arr))) / float(np.ptp(lex_arr))
+        else:
+            lex_norm = lex_arr
+
+        sem_map = {
+            fp: float(0.60 * dense_norm[i] + 0.40 * lex_norm[i])
+            for i, fp in enumerate(all_paths)
+        }
 
         # Boost seed for files explicitly appearing in stack traces
         trace_files = bug_report.extract_stack_trace_files()
