@@ -129,8 +129,13 @@ def render_streamlit_app() -> None:
         "Hybrid AI = Semantic Similarity (Fine-Tuned UniXcoder) + Dependency Impact (AST/GNN) + Historical Risk (GitPython)"
     )
 
-    tab_live, tab_projects, tab_terms = st.tabs(
-        ["Live Localizer & Recommender", "Projects Measured & Benchmarks", "Terms & Formula Glossary"]
+    tab_live, tab_projects, tab_terms, tab_video = st.tabs(
+        [
+            "Live Localizer & Recommender",
+            "Projects Measured & Benchmarks",
+            "Terms & Formula Glossary",
+            "Practical Demo Video",
+        ]
     )
 
     with tab_live:
@@ -218,6 +223,15 @@ def render_streamlit_app() -> None:
 
     with tab_terms:
         render_terms_glossary_tab()
+
+    with tab_video:
+        st.subheader("Practical Working Video Walkthrough")
+        st.caption("Step-by-step execution, live pytest cases, error-log tracing, and dashboard demo.")
+        video_path = Path("practical_demo.mp4")
+        if video_path.exists():
+            st.video(str(video_path))
+        else:
+            st.info("practical_demo.mp4 not found in workspace.")
 
 
 if __name__ == "__main__":

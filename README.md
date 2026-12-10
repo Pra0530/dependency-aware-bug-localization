@@ -33,8 +33,9 @@ uv run uvicorn src.api.app:app --reload
 uv run streamlit run src/dashboard/app.py
 ```
 
-## Project Walkthrough Video & Collaborators
-- **Video Walkthrough**: [project_walkthrough.mp4](project_walkthrough.mp4) (step-by-step narrated 1280x720 walkthrough covering Analyze, Localize, Recommend, CI/CD PR Bot, benchmarks, and real-world uses).
+## Project Walkthrough Video, Live Shareable Dashboard & Collaborators
+- **Practical Demo Video**: [practical_demo.mp4](https://github.com/Pra0530/dependency-aware-bug-localization/blob/main/practical_demo.mp4) (step-by-step live execution, error-log diagnosis, 13 pytest cases, and dashboard walkthrough).
+- **1-Click Public Dashboard Deploy (Streamlit Cloud)**: [Launch / Share Dashboard](https://share.streamlit.io/deploy?repository=Pra0530/dependency-aware-bug-localization&branch=main&mainModule=src/dashboard/app.py)
 - **Collaborators**:
   - Praphul Chandra (`@Pra0530` — `praphulragampeta@gmail.com`)
   - Neha Reddy (`@nehareddyyy07` — `nehareddypeduthala@gmail.com`)
