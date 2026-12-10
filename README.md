@@ -38,3 +38,4 @@ uv run streamlit run src/dashboard/app.py
 - **Collaborators**:
   - Praphul Chandra (`Pra0530` — `praphulragampeta@gmail.com`)
   - Neha Reddy (`nehareddypeduthala@gmail.com`)
+  - M. Rahul Chandra (`mchandra0899@gmail.com`)
