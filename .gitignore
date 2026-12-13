@@ -11,6 +11,5 @@ data/bug_localization.db
 output/screenshots/
 *.class
 *.mp4
-!project_walkthrough.mp4
 !practical_demo.mp4
 .DS_Store
