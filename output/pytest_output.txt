@@ -1,0 +1,34 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- /Users/praphulragampeta/Downloads/DEPENDENCY AWARE INTELLIGENT BUG LOCALISATION /.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/praphulragampeta/Downloads/DEPENDENCY AWARE INTELLIGENT BUG LOCALISATION 
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 23 items
+
+tests/test_edge_cases_and_metrics.py::test_metrics_edge_cases PASSED     [  4%]
+tests/test_edge_cases_and_metrics.py::test_dependency_graph_handles_syntax_error_and_empty PASSED [  8%]
+tests/test_edge_cases_and_metrics.py::test_gnn_and_joint_ranker_shapes_and_weights PASSED [ 13%]
+tests/test_edge_cases_and_metrics.py::test_bug_report_empty_stack_trace PASSED [ 17%]
+tests/test_edge_cases_and_metrics.py::test_fastapi_validation_and_404 PASSED [ 21%]
+tests/test_ingestion_and_graph.py::test_bug_report_tokenize_and_stack_trace PASSED [ 26%]
+tests/test_ingestion_and_graph.py::test_load_python_files_and_dependency_graph PASSED [ 30%]
+tests/test_ingestion_and_graph.py::test_git_history_risk_on_repo PASSED  [ 34%]
+tests/test_ingestion_and_graph.py::test_load_java_files_and_dependency_graph PASSED [ 39%]
+tests/test_localizer.py::test_localization_strategies_on_sample_repo PASSED [ 43%]
+tests/test_localizer.py::test_ml_ranker_features_and_hybrid_sbfl_integration PASSED [ 47%]
+tests/test_multi_lang_and_datasets.py::test_extract_files_from_patch_multi_extension PASSED [ 52%]
+tests/test_multi_lang_and_datasets.py::test_loc_bench_preserves_function_fields_and_cli_args PASSED [ 56%]
+tests/test_multi_lang_and_datasets.py::test_load_source_files_multi_language PASSED [ 60%]
+tests/test_multi_lang_and_datasets.py::test_dependency_graph_across_html_js_ts_and_py PASSED [ 65%]
+tests/test_recommender_and_api.py::test_test_recommender_traces_impacted_tests PASSED [ 69%]
+tests/test_recommender_and_api.py::test_fastapi_endpoints PASSED         [ 73%]
+tests/test_recommender_and_api.py::test_pr_bot_generates_comment_and_targets PASSED [ 78%]
+tests/test_recommender_and_api.py::test_dashboard_export PASSED          [ 82%]
+tests/test_storage_and_execution.py::test_sqlite_init_and_prediction_persistence PASSED [ 86%]
+tests/test_storage_and_execution.py::test_run_pytest_and_collect_sample_repo PASSED [ 91%]
+tests/test_storage_and_execution.py::test_run_pytest_and_collect_computes_ochiai_on_failures PASSED [ 95%]
+tests/test_storage_and_execution.py::test_run_pytest_handles_timeout PASSED [100%]
+
+============================= 23 passed in 32.57s ==============================

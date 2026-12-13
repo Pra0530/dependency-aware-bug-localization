@@ -1,0 +1,9 @@
+{
+  "evaluated_bugs": 1,
+  "top_1_file": "auth_service.py",
+  "recommended_tests": [
+    "tests/test_auth_flow.py",
+    "tests/test_billing.py"
+  ],
+  "test_reduction_rate": 0.0
+}
