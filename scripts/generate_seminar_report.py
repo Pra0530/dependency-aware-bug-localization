@@ -259,8 +259,8 @@ def build_story(
     story.append(Paragraph("<b>COMPUTER SCIENCE AND ENGINEERING</b>", st["cover_bold"]))
     story.append(Spacer(1, 0.14 * inch))
     story.append(Paragraph("By", st["cover_12"]))
-    story.append(Paragraph("<b>R. D. PRAPHUL CHANDRA</b>", st["cover_bold"]))
-    story.append(Paragraph("Regd. No.: 23J41A05B4", st["cover_12"]))
+    story.append(Paragraph("<b>PEDUTHALA NEHA REDDY</b>", st["cover_bold"]))
+    story.append(Paragraph("Regd. No.: 23J41A05B3", st["cover_12"]))
     story.append(Spacer(1, 0.14 * inch))
     story.append(Paragraph("<b>Under the Guidance of</b>", st["cover_bold"]))
     story.append(Paragraph("SHAIK JAVEED PARVEZ", st["cover_16"]))
@@ -294,15 +294,15 @@ def build_story(
     cert_text = (
         'Certified that seminar work entitled <b>“Dependency-Aware Intelligent Bug Localization and '
         'Testcase Recommendation using Hybrid AI”</b> is a bonafide work carried out in the '
-        'seventh semester by <b>“R. D. Praphul Chandra (23J41A05B4)”</b> (along with team members '
-        'M. Rahul Chandra - 23J41A05A2, P. Neha Reddy - 23J41A05B3, and R. Harini Chandra - 23J41A05B7) '
+        'seventh semester by <b>“Peduthala Neha Reddy (23J41A05B3)”</b> (along with team members '
+        'M. Rahul Chandra - 23J41A05A2, R. D. Praphul Chandra - 23J41A05B4, and R. Harini Chandra - 23J41A05B7) '
         'in partial fulfilment for the award of <b>Bachelor of Technology</b> in '
         '<b>Computer Science and Engineering</b> from Malla Reddy Engineering College, during the '
         'academic year <b>2026 – 2027</b>.'
     )
     story.append(Paragraph(cert_text, st["body"]))
     story.append(Spacer(1, 0.15 * inch))
-    story.append(Paragraph("I wish him/her success in all future endeavours.", st["body_left"]))
+    story.append(Paragraph("I wish her success in all future endeavours.", st["body_left"]))
     story.append(Spacer(1, 0.85 * inch))
     sig_tbl = Table(
         [
@@ -325,13 +325,13 @@ def build_story(
     ack_paras = [
         "I express my deep sense of gratitude to my seminar guide, <b>Shaik Javeed Parvez</b>, Department of Computer Science and Engineering, Malla Reddy Engineering College, for his invaluable guidance, constant encouragement, and insightful technical suggestions throughout the course of this work.",
         "I am sincerely grateful to the <b>Head of the Department of Computer Science and Engineering</b> and the <b>Principal</b> of Malla Reddy Engineering College for providing the laboratory infrastructure, computational resources, and academic environment required to complete this seminar work successfully.",
-        "I also extend my heartfelt thanks to my project teammates—M. Rahul Chandra, P. Neha Reddy, and R. Harini Chandra—as well as my parents and friends for their continuous moral support and constructive feedback.",
+        "I also extend my heartfelt thanks to my project teammates—M. Rahul Chandra, R. D. Praphul Chandra, and R. Harini Chandra—as well as my parents and friends for their continuous moral support and constructive feedback.",
     ]
     for ap in ack_paras:
         story.append(Paragraph(ap, st["body"]))
     story.append(Spacer(1, 1.5 * inch))
     story.append(Paragraph(
-        "<b>R. D. Praphul Chandra</b><br/>Department of CSE<br/>Regd. No.: 23J41A05B4",
+        "<b>Peduthala Neha Reddy</b><br/>Department of CSE<br/>Regd. No.: 23J41A05B3",
         ParagraphStyle("ack_r", fontName="Times-Roman", fontSize=12, leading=18, alignment=TA_RIGHT),
     ))
 
@@ -355,8 +355,8 @@ def build_story(
     story.append(Spacer(1, 0.1 * inch))
     meta_tbl = Table(
         [
-            ["Name", ": R. D. Praphul Chandra"],
-            ["Regn. No", ": 23J41A05B4"],
+            ["Name", ": Peduthala Neha Reddy"],
+            ["Regn. No", ": 23J41A05B3"],
             ["Semester", ": VII Semester (B.Tech)"],
             ["Branch", ": Computer Science and Engineering"],
             ["Date", ": December 2026"],
