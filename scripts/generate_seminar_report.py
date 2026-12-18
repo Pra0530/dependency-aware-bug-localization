@@ -263,8 +263,8 @@ def build_story(
     story.append(Paragraph("Regd. No.: 23J41A05B4", st["cover_12"]))
     story.append(Spacer(1, 0.14 * inch))
     story.append(Paragraph("<b>Under the Guidance of</b>", st["cover_bold"]))
-    story.append(Paragraph("Dr. NAGABHUSHANA RAO MADAMALA", st["cover_16"]))
-    story.append(Paragraph("(Professor, Department of Computer Science and Engineering)", st["cover_12"]))
+    story.append(Paragraph("SHAIK JAVEED PARVEZ", st["cover_16"]))
+    story.append(Paragraph("(Department of Computer Science and Engineering)", st["cover_12"]))
     story.append(Spacer(1, 0.12 * inch))
     if LOGO_PATH.exists():
         story.append(Image(str(LOGO_PATH), width=1.05 * inch, height=1.05 * inch))
@@ -307,7 +307,7 @@ def build_story(
     sig_tbl = Table(
         [
             [Paragraph("<b>Seminar Coordinator</b>", st["cover_12"]), Paragraph("<b>Internal Examiner</b>", st["cover_12"]), Paragraph("<b>Head of Department</b>", st["cover_12"])],
-            [Paragraph("Dr. Nagabhushana Rao M.<br/>Professor, CSE", st["cover_12"]), Paragraph("Dr. Internal Examiner<br/>CSE Department", st["cover_12"]), Paragraph("Dr. HOD Name<br/>Professor &amp; HOD, CSE", st["cover_12"])],
+            [Paragraph("Shaik Javeed Parvez<br/>CSE Department", st["cover_12"]), Paragraph("Dr. Internal Examiner<br/>CSE Department", st["cover_12"]), Paragraph("Dr. HOD Name<br/>Professor &amp; HOD, CSE", st["cover_12"])],
         ],
         colWidths=[CONTENT_W / 3.0] * 3,
     )
@@ -323,7 +323,7 @@ def build_story(
     story.append(Paragraph("<u>ACKNOWLEDGEMENT</u>", st["chapter"]))
     story.append(Spacer(1, 0.25 * inch))
     ack_paras = [
-        "I express my deep sense of gratitude to my seminar guide, <b>Dr. Nagabhushana Rao Madamala</b>, Professor, Department of Computer Science and Engineering, Malla Reddy Engineering College, for his invaluable guidance, constant encouragement, and insightful technical suggestions throughout the course of this work.",
+        "I express my deep sense of gratitude to my seminar guide, <b>Shaik Javeed Parvez</b>, Department of Computer Science and Engineering, Malla Reddy Engineering College, for his invaluable guidance, constant encouragement, and insightful technical suggestions throughout the course of this work.",
         "I am sincerely grateful to the <b>Head of the Department of Computer Science and Engineering</b> and the <b>Principal</b> of Malla Reddy Engineering College for providing the laboratory infrastructure, computational resources, and academic environment required to complete this seminar work successfully.",
         "I also extend my heartfelt thanks to my project teammates—M. Rahul Chandra, P. Neha Reddy, and R. Harini Chandra—as well as my parents and friends for their continuous moral support and constructive feedback.",
     ]
