@@ -570,6 +570,7 @@ dependencies = [
     { name = "pydantic" },
     { name = "pytest" },
     { name = "python-pptx" },
+    { name = "reportlab" },
     { name = "scikit-learn", version = "1.9.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "scikit-learn", version = "1.10.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "streamlit" },
@@ -594,6 +595,7 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.9.0" },
     { name = "pytest", specifier = ">=8.3.0" },
     { name = "python-pptx", specifier = ">=1.0.2" },
+    { name = "reportlab", specifier = ">=5.1.3" },
     { name = "scikit-learn", specifier = ">=1.5.0" },
     { name = "streamlit", specifier = ">=1.39.0" },
     { name = "torch", specifier = ">=2.4.0" },
@@ -2139,6 +2141,19 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/c7/6a/afc6f70d0bc0cedd319802bf1590d7202ff07cc12e4cefefb4069cdc0cfc/regex-2026.12.8-cp315-cp315t-win32.whl", hash = "sha256:4051f1b7ed80b08e6b64da2a0a941c2cdfdcde079f25be797ae58c59dea13a0b", size = 281442, upload-time = "2026-12-08T20:03:35.406Z" },
     { url = "https://files.pythonhosted.org/packages/37/f2/772488a07314da95b6462723980e0add4305f6d1a1198c41085c1598ed90/regex-2026.12.8-cp315-cp315t-win_amd64.whl", hash = "sha256:11a6a226081cb33dfb9cf27c6cc5f406795c2ad19b99ac2b0320bb6590868b54", size = 290946, upload-time = "2026-12-08T20:03:36.467Z" },
     { url = "https://files.pythonhosted.org/packages/43/80/4ed62f38ec6d9c254f6cfc3d20cebc9b713d65cd77f18cb98c9ef1784c2a/regex-2026.12.8-cp315-cp315t-win_arm64.whl", hash = "sha256:c7e757560da9c928bc91250478f1d56451a79c9e4579fda98b7b75aa2eded3e0", size = 291396, upload-time = "2026-12-08T20:03:38.339Z" },
+]
+
+[[package]]
+name = "reportlab"
+version = "5.1.3"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "charset-normalizer" },
+    { name = "pillow" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/c0/03/60e7eff172e60f468638dc1c025e379dcca36c045ba2f12ad75b6a5fe410/reportlab-5.1.3.tar.gz", hash = "sha256:8e6a2d0fb4841072f214a147dcc4ea639e8e276f34e9742fbd1028495bd7aa6a", size = 3789869, upload-time = "2026-12-01T09:55:11.19Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a7/83/2aad21e8b33e2a3e04e20cf2b3d59bbd5951fce9e35a7818618f0b0a65ae/reportlab-5.1.3-py3-none-any.whl", hash = "sha256:1e2f6879aa1c62c329620f2658204a2bf48dd4203d03d2b221b43aa466deb372", size = 2017595, upload-time = "2026-12-01T09:55:08.624Z" },
 ]
 
 [[package]]

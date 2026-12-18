@@ -9,6 +9,7 @@ data/repos/
 data/uploads/
 data/bug_localization.db
 output/screenshots/
+output/assets/
 *.class
 *.mp4
 !practical_demo.mp4
